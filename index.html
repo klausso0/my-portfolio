@@ -2890,7 +2890,7 @@ body.dark .logo-source-btn:hover .logo-source-arrow {
 }
 
 .print-showcase {
-  max-width: 820px;
+  max-width: 580px;
   margin: 32px auto 0;
 }
 
@@ -2917,11 +2917,11 @@ body.dark .logo-source-btn:hover .logo-source-arrow {
 }
 
 .print-showcase-toolbar {
-  padding: 16px 22px;
+  padding: 14px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
   flex-wrap: wrap;
   border-bottom: 1px solid rgba(220, 235, 250, 0.8);
   background: rgba(248, 250, 253, 0.7);
@@ -2939,10 +2939,10 @@ body.dark .logo-source-btn:hover .logo-source-arrow {
 .print-switch-btn {
   border: none;
   background: transparent;
-  padding: 7px 18px;
+  padding: 6px 16px;
   border-radius: 9999px;
   font-family: 'DM Sans', sans-serif;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 600;
   color: #475569;
   cursor: pointer;
@@ -2962,7 +2962,7 @@ body.dark .logo-source-btn:hover .logo-source-arrow {
 }
 
 .print-card-display {
-  padding: 26px 28px 14px;
+  padding: 22px 20px 12px;
   display: flex;
   justify-content: center;
   background: #fbfbfc;
@@ -2971,14 +2971,14 @@ body.dark .logo-source-btn:hover .logo-source-arrow {
 .print-thumb {
   position: relative;
   width: 100%;
-  max-width: 720px;
+  max-width: 480px;
   aspect-ratio: 1.75 / 1;
   overflow: hidden;
   background: #fdf5d6;
-  border-radius: 14px;
+  border-radius: 12px;
   box-shadow: 
-    0 14px 32px -6px rgba(0, 0, 0, 0.14),
-    0 2px 6px rgba(0, 0, 0, 0.06);
+    0 12px 28px -6px rgba(0, 0, 0, 0.12),
+    0 2px 6px rgba(0, 0, 0, 0.05);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -5106,7 +5106,7 @@ document.addEventListener('click', function(e) {
   setTimeout(type, 1850);
 })();
 
-// Lightbox Modal for Native Resolution Images with Next & Prev
+// Lightbox Modal for Native Resolution Images with Section-Scoped Galleries
 (function(){
   var modal = document.getElementById('lightbox');
   var img = document.getElementById('lightbox-img');
@@ -5114,25 +5114,39 @@ document.addEventListener('click', function(e) {
   var closeBtn = document.getElementById('lightbox-close');
   var prevBtn = document.getElementById('lightbox-prev');
   var nextBtn = document.getElementById('lightbox-next');
-  var items = Array.from(document.querySelectorAll('.graphic-item'));
-  if (!modal || !img || !items.length) return;
+  if (!modal || !img) return;
 
+  var currentGallery = [];
   var currentIndex = 0;
 
+  var printGalleryItems = [
+    { src: 'images/clever-hoot-card-front.jpg', alt: 'Clever Hoot Business Card Front - Brand & Mascot Cover' },
+    { src: 'images/clever-hoot-card-back.jpg', alt: 'Clever Hoot Business Card Reverse - Librarian Contact & Details' }
+  ];
+
   function showImage(index) {
-    if (index < 0) index = items.length - 1;
-    if (index >= items.length) index = 0;
+    if (!currentGallery.length) return;
+    if (index < 0) index = currentGallery.length - 1;
+    if (index >= currentGallery.length) index = 0;
     currentIndex = index;
-    var item = items[currentIndex];
-    var src = item.getAttribute('data-src') || (item.querySelector('img') && item.querySelector('img').getAttribute('src'));
-    var alt = item.getAttribute('data-alt') || item.getAttribute('alt') || (item.querySelector('img') && item.querySelector('img').getAttribute('alt')) || '';
-    img.src = src;
-    img.alt = alt;
-    caption.textContent = alt;
+    var item = currentGallery[currentIndex];
+    img.src = item.src;
+    img.alt = item.alt;
+    caption.textContent = item.alt;
+
+    // Keep business card compact and proportionate in lightbox (not giant)
+    if (item.src && item.src.indexOf('clever-hoot-card') !== -1) {
+      img.style.maxWidth = 'min(560px, 90vw)';
+      img.style.maxHeight = '65vh';
+    } else {
+      img.style.maxWidth = '88vw';
+      img.style.maxHeight = '74vh';
+    }
   }
 
-  function openLightbox(index) {
-    showImage(index);
+  function openLightboxWithGallery(gallery, startIndex) {
+    currentGallery = gallery;
+    showImage(startIndex || 0);
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -5145,11 +5159,52 @@ document.addEventListener('click', function(e) {
     document.body.style.overflow = '';
   }
 
-  items.forEach(function(item, idx) {
-    item.addEventListener('click', function() {
-      openLightbox(idx);
+  // 1. Social Media Designs: Only cycles within social media ads
+  var socialSection = document.getElementById('graphic-works');
+  if (socialSection) {
+    var socialItems = Array.from(socialSection.querySelectorAll('.graphic-item'));
+    var socialGallery = socialItems.map(function(el) {
+      return {
+        src: el.getAttribute('data-src') || (el.querySelector('img') && el.querySelector('img').getAttribute('src')),
+        alt: el.getAttribute('data-alt') || (el.querySelector('img') && el.querySelector('img').getAttribute('alt')) || ''
+      };
     });
-  });
+    socialItems.forEach(function(item, idx) {
+      item.addEventListener('click', function(e) {
+        e.preventDefault();
+        openLightboxWithGallery(socialGallery, idx);
+      });
+    });
+  }
+
+  // 2. Poster Designs: Only cycles within posters
+  var posterSection = document.getElementById('poster-designs');
+  if (posterSection) {
+    var posterItems = Array.from(posterSection.querySelectorAll('.graphic-item'));
+    var posterGallery = posterItems.map(function(el) {
+      return {
+        src: el.getAttribute('data-src') || (el.querySelector('img') && el.querySelector('img').getAttribute('src')),
+        alt: el.getAttribute('data-alt') || (el.querySelector('img') && el.querySelector('img').getAttribute('alt')) || ''
+      };
+    });
+    posterItems.forEach(function(item, idx) {
+      item.addEventListener('click', function(e) {
+        e.preventDefault();
+        openLightboxWithGallery(posterGallery, idx);
+      });
+    });
+  }
+
+  // 3. Print Designs: Only cycles Front & Back of the business card
+  var printThumb = document.getElementById('print-card-thumb');
+  if (printThumb) {
+    printThumb.addEventListener('click', function(e) {
+      e.preventDefault();
+      var currentSrc = printThumb.getAttribute('data-src') || '';
+      var startIdx = (currentSrc.indexOf('card-back') !== -1) ? 1 : 0;
+      openLightboxWithGallery(printGalleryItems, startIdx);
+    });
+  }
 
   if (prevBtn) {
     prevBtn.addEventListener('click', function(e) {
