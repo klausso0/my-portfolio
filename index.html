@@ -3178,6 +3178,23 @@ body.dark .brand-slide-image {
 body.dark .brand-slide-image:hover {
   border-color: rgba(97, 134, 200, 0.4);
 }
+/* Placeholder for slides with missing images */
+.brand-slide-image img[src$=".jpg"]:not([src=""]) {
+  min-height: 280px;
+  object-fit: cover;
+}
+.brand-slide-image img::after {
+  content: '';
+  display: block;
+}
+/* Hide the entire slide card if the image fails to load (no file yet) */
+.brand-slide-image img {
+  background: #f0f2f5;
+  min-height: 300px;
+}
+body.dark .brand-slide-image img {
+  background: #1a1d2e;
+}
 @media (max-width: 768px) {
   #brand-case-study {
     padding: 30px 0 50px;
@@ -3187,6 +3204,9 @@ body.dark .brand-slide-image:hover {
   }
   .brand-slide-image {
     border-radius: 16px;
+  }
+  .brand-slide-image img {
+    min-height: 180px;
   }
 }
 
@@ -3928,37 +3948,67 @@ body.dark .brand-slide-image:hover {
 
       <!-- Slide 01 -->
       <div class="brand-slide-section reveal">
-        <div class="brand-slide-image graphic-item" data-src="images/case-study-slide-01.jpg" data-alt="Sadiksha Overseas - Slide 01">
-          <img src="images/case-study-slide-01.jpg" alt="Sadiksha Overseas - Slide 01" loading="lazy" decoding="async">
+        <div class="brand-slide-image graphic-item" data-src="images/brand-slide-01.jpg" data-alt="Sadiksha Overseas - Slide 01">
+          <img src="images/brand-slide-01.jpg" alt="Sadiksha Overseas - Slide 01" loading="lazy" decoding="async">
           <div class="graphic-item-overlay">View Full Res ↗</div>
         </div>
       </div>
 
       <!-- Slide 02 -->
       <div class="brand-slide-section reveal">
-        <div class="brand-slide-image graphic-item" data-src="images/case-study-slide-02.jpg" data-alt="Sadiksha Overseas - Slide 02">
-          <img src="images/case-study-slide-02.jpg" alt="Sadiksha Overseas - Slide 02" loading="lazy" decoding="async">
+        <div class="brand-slide-image graphic-item" data-src="images/brand-slide-02.jpg" data-alt="Sadiksha Overseas - Slide 02">
+          <img src="images/brand-slide-02.jpg" alt="Sadiksha Overseas - Slide 02" loading="lazy" decoding="async">
           <div class="graphic-item-overlay">View Full Res ↗</div>
         </div>
       </div>
 
       <!-- Slide 03 -->
       <div class="brand-slide-section reveal">
-        <div class="brand-slide-image graphic-item" data-src="images/case-study-slide-03-type.jpg" data-alt="Sadiksha Overseas - Slide 03">
-          <img src="images/case-study-slide-03-type.jpg" alt="Sadiksha Overseas - Slide 03" loading="lazy" decoding="async">
+        <div class="brand-slide-image graphic-item" data-src="images/brand-slide-03.jpg" data-alt="Sadiksha Overseas - Slide 03">
+          <img src="images/brand-slide-03.jpg" alt="Sadiksha Overseas - Slide 03" loading="lazy" decoding="async">
           <div class="graphic-item-overlay">View Full Res ↗</div>
         </div>
       </div>
 
       <!-- Slide 04 -->
       <div class="brand-slide-section reveal">
-        <div class="brand-slide-image graphic-item" data-src="images/case-study-slide-04-merch.jpg" data-alt="Sadiksha Overseas - Slide 04">
-          <img src="images/case-study-slide-04-merch.jpg" alt="Sadiksha Overseas - Slide 04" loading="lazy" decoding="async">
+        <div class="brand-slide-image graphic-item" data-src="images/brand-slide-04.jpg" data-alt="Sadiksha Overseas - Slide 04">
+          <img src="images/brand-slide-04.jpg" alt="Sadiksha Overseas - Slide 04" loading="lazy" decoding="async">
           <div class="graphic-item-overlay">View Full Res ↗</div>
         </div>
       </div>
 
-      <!-- Future slides: add more brand-slide-section divs here -->
+      <!-- Slide 05 -->
+      <div class="brand-slide-section reveal">
+        <div class="brand-slide-image graphic-item" data-src="images/brand-slide-05.jpg" data-alt="Sadiksha Overseas - Slide 05">
+          <img src="images/brand-slide-05.jpg" alt="Sadiksha Overseas - Slide 05" loading="lazy" decoding="async">
+          <div class="graphic-item-overlay">View Full Res ↗</div>
+        </div>
+      </div>
+
+      <!-- Slide 06 -->
+      <div class="brand-slide-section reveal">
+        <div class="brand-slide-image graphic-item" data-src="images/brand-slide-06.jpg" data-alt="Sadiksha Overseas - Slide 06">
+          <img src="images/brand-slide-06.jpg" alt="Sadiksha Overseas - Slide 06" loading="lazy" decoding="async">
+          <div class="graphic-item-overlay">View Full Res ↗</div>
+        </div>
+      </div>
+
+      <!-- Slide 07 -->
+      <div class="brand-slide-section reveal">
+        <div class="brand-slide-image graphic-item" data-src="images/brand-slide-07.jpg" data-alt="Sadiksha Overseas - Slide 07">
+          <img src="images/brand-slide-07.jpg" alt="Sadiksha Overseas - Slide 07" loading="lazy" decoding="async">
+          <div class="graphic-item-overlay">View Full Res ↗</div>
+        </div>
+      </div>
+
+      <!-- Slide 08 -->
+      <div class="brand-slide-section reveal">
+        <div class="brand-slide-image graphic-item" data-src="images/brand-slide-08.jpg" data-alt="Sadiksha Overseas - Slide 08">
+          <img src="images/brand-slide-08.jpg" alt="Sadiksha Overseas - Slide 08" loading="lazy" decoding="async">
+          <div class="graphic-item-overlay">View Full Res ↗</div>
+        </div>
+      </div>
 
     </div>
   </section>
