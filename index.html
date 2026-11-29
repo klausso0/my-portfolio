@@ -3120,93 +3120,335 @@ body.dark .print-card-desc {
 }
 
 /* ==========================================================================
-   BRAND IDENTITY PRESENTATION — INDIVIDUAL FULL-SLIDE SECTIONS
+   BRAND IDENTITY CASE STUDY — BENTO PRESENTATION GRID
    ========================================================================== */
 #brand-case-study {
   padding: 50px 0 95px;
+  font-family: 'Poppins', sans-serif;
 }
-.brand-slide-section {
-  padding: 24px 0;
+
+.brand-board {
+  margin-top: 32px;
+  background: #ffffff;
+  border: 1.5px solid rgba(220, 235, 250, 0.95);
+  border-radius: 32px;
+  padding: 44px;
+  box-shadow: 0 24px 60px -16px rgba(35, 52, 70, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
 }
-.brand-slide-image {
+
+body.dark .brand-board {
+  background: #111422;
+  border-color: rgba(255, 255, 255, 0.09);
+  box-shadow: 0 24px 60px -16px rgba(0, 0, 0, 0.45);
+}
+
+/* Row 1: Intro Copy + Hero Image Holder */
+.brand-intro-row {
+  display: grid;
+  grid-template-columns: 0.95fr 1.15fr;
+  gap: 36px;
+  align-items: center;
+  position: relative;
+}
+
+.brand-intro-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.brand-intro-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: #111827;
+  margin: 0;
+}
+
+.brand-intro-sub {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: #475569;
+  margin-top: 4px;
+}
+
+.brand-intro-block h4 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 6px;
+}
+
+.brand-intro-block p {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #475569;
+  margin: 0;
+}
+
+body.dark .brand-intro-title,
+body.dark .brand-intro-block h4 {
+  color: #f8fafc;
+}
+
+body.dark .brand-intro-sub,
+body.dark .brand-intro-block p {
+  color: #94a3b8;
+}
+
+.brand-hero-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.brand-chapter-num {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(2rem, 3vw, 2.6rem);
+  font-weight: 900;
+  line-height: 1;
+  color: #111827;
+  letter-spacing: -0.04em;
+}
+
+body.dark .brand-chapter-num {
+  color: #73F7EA;
+}
+
+/* Bento Grid Rows (Left stack + Right tall) */
+.brand-bento-row {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 22px;
+  align-items: stretch;
+}
+
+.brand-bento-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.brand-bento-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+/* Individual Rounded Image Holder */
+.brand-slot {
   position: relative;
   width: 100%;
   border-radius: 24px;
   overflow: hidden;
-  background: #ffffff;
-  border: 1.5px solid rgba(220, 235, 250, 0.95);
-  box-shadow: 0 20px 48px -12px rgba(35, 52, 70, 0.08), 0 2px 8px rgba(0, 0, 0, 0.02);
+  background: #f1f5f9;
+  border: 1.5px solid rgba(47, 100, 212, 0.14);
   cursor: pointer;
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
 }
-.brand-slide-image:hover {
+
+.brand-slot:hover {
   transform: translateY(-4px);
-  border-color: #6186C8;
-  box-shadow: 0 26px 56px -12px rgba(97, 134, 200, 0.2), 0 4px 12px rgba(0, 0, 0, 0.03);
+  border-color: #2F64D4;
+  box-shadow: 0 18px 38px -12px rgba(47, 100, 212, 0.22);
 }
-.brand-slide-image img {
+
+body.dark .brand-slot {
+  background: #181c30;
+  border-color: rgba(115, 247, 234, 0.16);
+}
+
+body.dark .brand-slot:hover {
+  border-color: #73F7EA;
+}
+
+.brand-slot--hero {
+  aspect-ratio: 4 / 3;
+}
+
+.brand-slot--wide {
+  aspect-ratio: 16 / 8.2;
+}
+
+.brand-slot--square {
+  aspect-ratio: 4 / 3.2;
+}
+
+.brand-slot--tall {
+  height: 100%;
+  min-height: 430px;
+}
+
+.brand-slot img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
   display: block;
+  position: relative;
+  z-index: 2;
 }
-.brand-slide-image .graphic-item-overlay {
+
+.brand-slot.is-empty img {
+  display: none;
+}
+
+.brand-slot-placeholder {
   position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  padding: 18px 24px;
-  background: linear-gradient(to top, rgba(0,0,0,0.5), transparent);
-  color: #fff;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 20px;
+  text-align: center;
+  z-index: 1;
+  border: 2px dashed rgba(47, 100, 212, 0.28);
+  border-radius: 24px;
+}
+
+.brand-slot-num {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #2F64D4;
+  background: rgba(47, 100, 212, 0.1);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.brand-slot-file {
   font-family: 'Poppins', sans-serif;
   font-size: 0.85rem;
-  font-weight: 500;
-  letter-spacing: 0.5px;
-  opacity: 0;
-  transition: opacity 0.3s ease;
+  font-weight: 600;
+  color: #475569;
 }
-.brand-slide-image:hover .graphic-item-overlay {
-  opacity: 1;
+
+body.dark .brand-slot-placeholder {
+  border-color: rgba(115, 247, 234, 0.25);
 }
-body.dark #brand-case-study {
-  background: transparent;
+
+body.dark .brand-slot-num {
+  color: #73F7EA;
+  background: rgba(115, 247, 234, 0.12);
 }
-body.dark .brand-slide-image {
-  background: #111422;
-  border-color: rgba(255, 255, 255, 0.1);
-  box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.4);
+
+body.dark .brand-slot-file {
+  color: #cbd5e1;
 }
-body.dark .brand-slide-image:hover {
-  border-color: rgba(97, 134, 200, 0.4);
+
+.brand-slot .graphic-item-overlay {
+  z-index: 3;
 }
-/* Placeholder for slides with missing images */
-.brand-slide-image img[src$=".jpg"]:not([src=""]) {
-  min-height: 280px;
-  object-fit: cover;
+
+/* Row 3: Typography & Color Swatches Strip */
+.brand-spec-row {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 22px;
+  align-items: stretch;
 }
-.brand-slide-image img::after {
-  content: '';
-  display: block;
+
+.brand-type-card {
+  background: #73F7EA;
+  color: #0f172a;
+  border-radius: 24px;
+  padding: 28px 36px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
 }
-/* Hide the entire slide card if the image fails to load (no file yet) */
-.brand-slide-image img {
-  background: #f0f2f5;
-  min-height: 300px;
+
+.brand-type-aa {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(3.4rem, 5vw, 4.8rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
 }
-body.dark .brand-slide-image img {
-  background: #1a1d2e;
+
+.brand-type-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
-@media (max-width: 768px) {
-  #brand-case-study {
-    padding: 30px 0 50px;
+
+.brand-type-name {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.brand-type-sample {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.brand-color-swatches {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.brand-swatch {
+  border-radius: 24px;
+  min-height: 150px;
+  padding: 16px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 900px) {
+  .brand-board {
+    padding: 22px;
+    border-radius: 24px;
+    gap: 18px;
   }
-  .brand-slide-section {
-    padding: 14px 0;
+  .brand-intro-row,
+  .brand-bento-row,
+  .brand-spec-row {
+    grid-template-columns: 1fr;
   }
-  .brand-slide-image {
-    border-radius: 16px;
+  .brand-hero-col {
+    align-items: stretch;
   }
-  .brand-slide-image img {
-    min-height: 180px;
+  .brand-chapter-num {
+    align-self: flex-end;
+  }
+  .brand-slot--tall {
+    min-height: 320px;
+  }
+}
+
+@media (max-width: 600px) {
+  .brand-bento-pair {
+    grid-template-columns: 1fr;
+  }
+  .brand-type-card {
+    padding: 22px;
+    gap: 20px;
+  }
+  .brand-swatch {
+    min-height: 100px;
   }
 }
 
@@ -3944,72 +4186,152 @@ body.dark .brand-slide-image img {
   <section id="brand-case-study">
     <div class="wrap">
       <h2 class="sec reveal"><span class="editorial-italic">Brand</span> Identity Case Study</h2>
-      <p class="sec-sub reveal">Sadiksha Overseas — a cohesive recruitment identity built from strategy to stationery, candidate credentials, and international hiring campaigns.</p>
+      <p class="sec-sub reveal">Sadiksha Overseas — a cohesive overseas recruitment identity built from strategy to stationery, candidate credentials, and global hiring campaigns.</p>
 
-      <!-- Slide 01 -->
-      <div class="brand-slide-section reveal">
-        <div class="brand-slide-image graphic-item" data-src="images/brand-slide-01.jpg" data-alt="Sadiksha Overseas - Slide 01">
-          <img src="images/brand-slide-01.jpg" alt="Sadiksha Overseas - Slide 01" loading="lazy" decoding="async">
-          <div class="graphic-item-overlay">View Full Res ↗</div>
+      <div class="brand-board reveal">
+
+        <!-- Row 1: Brand Overview + Hero Image Slot 01 -->
+        <div class="brand-intro-row">
+          <div class="brand-intro-copy">
+            <div>
+              <h3 class="brand-intro-title">Sadiksha Overseas</h3>
+              <div class="brand-intro-sub">( Overseas Recruitment )</div>
+            </div>
+
+            <div class="brand-intro-block">
+              <h4>Project goal:</h4>
+              <p>Create a trustworthy, modern brand identity for Sadiksha Overseas that connects international employers with skilled talent while standing out with clarity and professionalism.</p>
+            </div>
+
+            <div class="brand-intro-block">
+              <h4>Design Decision:</h4>
+              <p>Built around geometric Poppins typography and a high-contrast palette of Royal Blue (#2F64D4) and Aqua Cyan (#73F7EA) to balance corporate credibility with forward-moving energy.</p>
+            </div>
+          </div>
+
+          <div class="brand-hero-col">
+            <span class="brand-chapter-num">01</span>
+            <div class="brand-slot brand-slot--hero graphic-item" data-src="images/brand-01.jpg" data-alt="Sadiksha Overseas - Hero Brand Mockup">
+              <img src="images/brand-01.jpg" alt="Sadiksha Overseas - Hero Brand Mockup" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('is-empty')">
+              <div class="brand-slot-placeholder">
+                <span class="brand-slot-num">Image 01</span>
+                <span class="brand-slot-file">images/brand-01.jpg</span>
+              </div>
+              <div class="graphic-item-overlay">View Full Res ↗</div>
+            </div>
+          </div>
         </div>
-      </div>
 
-      <!-- Slide 02 -->
-      <div class="brand-slide-section reveal">
-        <div class="brand-slide-image graphic-item" data-src="images/brand-slide-02.jpg" data-alt="Sadiksha Overseas - Slide 02">
-          <img src="images/brand-slide-02.jpg" alt="Sadiksha Overseas - Slide 02" loading="lazy" decoding="async">
-          <div class="graphic-item-overlay">View Full Res ↗</div>
+        <!-- Row 2: Bento Grid Top (Slots 02, 03, 04 on left + tall Slot 05 on right) -->
+        <div class="brand-bento-row">
+          <div class="brand-bento-stack">
+            <div class="brand-slot brand-slot--wide graphic-item" data-src="images/brand-02.jpg" data-alt="Sadiksha Overseas - Primary Logo Presentation">
+              <img src="images/brand-02.jpg" alt="Sadiksha Overseas - Primary Logo Presentation" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('is-empty')">
+              <div class="brand-slot-placeholder">
+                <span class="brand-slot-num">Image 02</span>
+                <span class="brand-slot-file">images/brand-02.jpg</span>
+              </div>
+              <div class="graphic-item-overlay">View Full Res ↗</div>
+            </div>
+
+            <div class="brand-bento-pair">
+              <div class="brand-slot brand-slot--square graphic-item" data-src="images/brand-03.jpg" data-alt="Sadiksha Overseas - Brand Mark & Stickers">
+                <img src="images/brand-03.jpg" alt="Sadiksha Overseas - Brand Mark & Stickers" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('is-empty')">
+                <div class="brand-slot-placeholder">
+                  <span class="brand-slot-num">Image 03</span>
+                  <span class="brand-slot-file">images/brand-03.jpg</span>
+                </div>
+                <div class="graphic-item-overlay">View Full Res ↗</div>
+              </div>
+
+              <div class="brand-slot brand-slot--square graphic-item" data-src="images/brand-04.jpg" data-alt="Sadiksha Overseas - Business Card & Stationery">
+                <img src="images/brand-04.jpg" alt="Sadiksha Overseas - Business Card & Stationery" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('is-empty')">
+                <div class="brand-slot-placeholder">
+                  <span class="brand-slot-num">Image 04</span>
+                  <span class="brand-slot-file">images/brand-04.jpg</span>
+                </div>
+                <div class="graphic-item-overlay">View Full Res ↗</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="brand-slot brand-slot--tall graphic-item" data-src="images/brand-05.jpg" data-alt="Sadiksha Overseas - Apparel & Brand Merchandise">
+            <img src="images/brand-05.jpg" alt="Sadiksha Overseas - Apparel & Brand Merchandise" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('is-empty')">
+            <div class="brand-slot-placeholder">
+              <span class="brand-slot-num">Image 05</span>
+              <span class="brand-slot-file">images/brand-05.jpg</span>
+            </div>
+            <div class="graphic-item-overlay">View Full Res ↗</div>
+          </div>
         </div>
-      </div>
 
-      <!-- Slide 03 -->
-      <div class="brand-slide-section reveal">
-        <div class="brand-slide-image graphic-item" data-src="images/brand-slide-03.jpg" data-alt="Sadiksha Overseas - Slide 03">
-          <img src="images/brand-slide-03.jpg" alt="Sadiksha Overseas - Slide 03" loading="lazy" decoding="async">
-          <div class="graphic-item-overlay">View Full Res ↗</div>
+        <!-- Row 3: Typography (Poppins) & Color Palette (#2F64D4, #73F7EA) -->
+        <div class="brand-spec-row">
+          <div class="brand-type-card">
+            <div class="brand-type-aa">Aa</div>
+            <div class="brand-type-meta">
+              <div>
+                <div class="brand-type-name">Poppins</div>
+                <div class="brand-type-sample">ABCabc</div>
+              </div>
+              <div>
+                <div class="brand-type-name">Poppins</div>
+                <div class="brand-type-sample">!@#$1234567890</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="brand-color-swatches">
+            <div class="brand-swatch" style="background: #0F172A; color: #ffffff;">#0F172A</div>
+            <div class="brand-swatch" style="background: #2F64D4; color: #ffffff;">#2F64D4</div>
+            <div class="brand-swatch" style="background: #73F7EA; color: #0f172a;">#73F7EA</div>
+          </div>
         </div>
-      </div>
 
-      <!-- Slide 04 -->
-      <div class="brand-slide-section reveal">
-        <div class="brand-slide-image graphic-item" data-src="images/brand-slide-04.jpg" data-alt="Sadiksha Overseas - Slide 04">
-          <img src="images/brand-slide-04.jpg" alt="Sadiksha Overseas - Slide 04" loading="lazy" decoding="async">
-          <div class="graphic-item-overlay">View Full Res ↗</div>
+        <!-- Row 4: Bento Grid Bottom (Slots 06, 07, 08 on left + tall Slot 09 on right) -->
+        <div class="brand-bento-row">
+          <div class="brand-bento-stack">
+            <div class="brand-bento-pair">
+              <div class="brand-slot brand-slot--square graphic-item" data-src="images/brand-06.jpg" data-alt="Sadiksha Overseas - Folder & Packaging Mockup">
+                <img src="images/brand-06.jpg" alt="Sadiksha Overseas - Folder & Packaging Mockup" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('is-empty')">
+                <div class="brand-slot-placeholder">
+                  <span class="brand-slot-num">Image 06</span>
+                  <span class="brand-slot-file">images/brand-06.jpg</span>
+                </div>
+                <div class="graphic-item-overlay">View Full Res ↗</div>
+              </div>
+
+              <div class="brand-slot brand-slot--square graphic-item" data-src="images/brand-07.jpg" data-alt="Sadiksha Overseas - Uniform & Tee Mockup">
+                <img src="images/brand-07.jpg" alt="Sadiksha Overseas - Uniform & Tee Mockup" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('is-empty')">
+                <div class="brand-slot-placeholder">
+                  <span class="brand-slot-num">Image 07</span>
+                  <span class="brand-slot-file">images/brand-07.jpg</span>
+                </div>
+                <div class="graphic-item-overlay">View Full Res ↗</div>
+              </div>
+            </div>
+
+            <div class="brand-slot brand-slot--wide graphic-item" data-src="images/brand-08.jpg" data-alt="Sadiksha Overseas - Brand Pattern & Collateral">
+              <img src="images/brand-08.jpg" alt="Sadiksha Overseas - Brand Pattern & Collateral" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('is-empty')">
+              <div class="brand-slot-placeholder">
+                <span class="brand-slot-num">Image 08</span>
+                <span class="brand-slot-file">images/brand-08.jpg</span>
+              </div>
+              <div class="graphic-item-overlay">View Full Res ↗</div>
+            </div>
+          </div>
+
+          <div class="brand-slot brand-slot--tall graphic-item" data-src="images/brand-09.jpg" data-alt="Sadiksha Overseas - Campaign Poster">
+            <img src="images/brand-09.jpg" alt="Sadiksha Overseas - Campaign Poster" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('is-empty')">
+            <div class="brand-slot-placeholder">
+              <span class="brand-slot-num">Image 09</span>
+              <span class="brand-slot-file">images/brand-09.jpg</span>
+            </div>
+            <div class="graphic-item-overlay">View Full Res ↗</div>
+          </div>
         </div>
-      </div>
 
-      <!-- Slide 05 -->
-      <div class="brand-slide-section reveal">
-        <div class="brand-slide-image graphic-item" data-src="images/brand-slide-05.jpg" data-alt="Sadiksha Overseas - Slide 05">
-          <img src="images/brand-slide-05.jpg" alt="Sadiksha Overseas - Slide 05" loading="lazy" decoding="async">
-          <div class="graphic-item-overlay">View Full Res ↗</div>
-        </div>
       </div>
-
-      <!-- Slide 06 -->
-      <div class="brand-slide-section reveal">
-        <div class="brand-slide-image graphic-item" data-src="images/brand-slide-06.jpg" data-alt="Sadiksha Overseas - Slide 06">
-          <img src="images/brand-slide-06.jpg" alt="Sadiksha Overseas - Slide 06" loading="lazy" decoding="async">
-          <div class="graphic-item-overlay">View Full Res ↗</div>
-        </div>
-      </div>
-
-      <!-- Slide 07 -->
-      <div class="brand-slide-section reveal">
-        <div class="brand-slide-image graphic-item" data-src="images/brand-slide-07.jpg" data-alt="Sadiksha Overseas - Slide 07">
-          <img src="images/brand-slide-07.jpg" alt="Sadiksha Overseas - Slide 07" loading="lazy" decoding="async">
-          <div class="graphic-item-overlay">View Full Res ↗</div>
-        </div>
-      </div>
-
-      <!-- Slide 08 -->
-      <div class="brand-slide-section reveal">
-        <div class="brand-slide-image graphic-item" data-src="images/brand-slide-08.jpg" data-alt="Sadiksha Overseas - Slide 08">
-          <img src="images/brand-slide-08.jpg" alt="Sadiksha Overseas - Slide 08" loading="lazy" decoding="async">
-          <div class="graphic-item-overlay">View Full Res ↗</div>
-        </div>
-      </div>
-
     </div>
   </section>
   <section id="graphic-works">
