@@ -782,6 +782,7 @@ a { color: inherit; }
 /* SELECTED PROJECTS & GRAPHIC WORKS — LUXURIOUS SECTION SPACING & PACING */
 #graphic-works { padding: 130px 0 110px; }
 #poster-designs { padding: 130px 0 110px; }
+#print-designs { padding: 130px 0 110px; }
 #video-editing { padding: 130px 0 110px; }
 #work { padding: 140px 0 120px; }
 #contact { padding: 100px 0 90px; }
@@ -2504,6 +2505,7 @@ body.dark .logo-source-btn:hover .logo-source-arrow {
 @media (max-width: 768px) {
   #graphic-works,
   #poster-designs,
+  #print-designs,
   #video-editing,
   #work {
     padding: 60px 0 45px !important;
@@ -2877,6 +2879,143 @@ body.dark .logo-source-btn:hover .logo-source-arrow {
 @media (max-width: 860px) and (min-width: 769px) {
   .poster-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ==========================================================================
+   PRINT DESIGNS SECTION — BUSINESS CARDS & PRINT COLLATERAL
+   ========================================================================== */
+#print-designs {
+  padding: 40px 0 95px;
+}
+
+.print-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  max-width: 1040px;
+  margin: 32px auto 0;
+}
+
+.print-card {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1.5px solid rgba(220, 235, 250, 0.9);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 
+    0 12px 28px -6px rgba(35, 52, 70, 0.08),
+    0 2px 6px rgba(0, 0, 0, 0.02);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+              box-shadow 0.28s ease,
+              border-color 0.28s ease;
+}
+
+.print-card:hover {
+  transform: translateY(-4px);
+  border-color: #6186C8;
+  box-shadow: 
+    0 20px 40px -8px rgba(97, 134, 200, 0.22),
+    0 4px 10px rgba(0, 0, 0, 0.03);
+}
+
+.print-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.75 / 1;
+  overflow: hidden;
+  background: #fdf5d6;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.print-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.print-thumb:hover img {
+  transform: scale(1.03);
+}
+
+.print-thumb .graphic-item-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: opacity 0.22s ease;
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+.print-thumb:hover .graphic-item-overlay {
+  opacity: 1;
+}
+
+.print-info {
+  padding: 16px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex-grow: 1;
+  background: #ffffff;
+}
+
+.print-tag-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+
+.print-card-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #17242d;
+  line-height: 1.35;
+  margin: 0;
+}
+
+.print-card-desc {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem;
+  color: #556877;
+  line-height: 1.48;
+  margin: 0;
+}
+
+.print-spec-pill {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #6186C8;
+  background: rgba(97, 134, 200, 0.1);
+  padding: 3px 8px;
+  border-radius: 6px;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 768px) {
+  .print-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-top: 20px;
   }
 }
 
@@ -3811,6 +3950,48 @@ body.dark .logo-source-btn:hover .logo-source-arrow {
             </div>
             <h3 class="poster-card-title">Bada Dashain Festival Greetings</h3>
             <p class="poster-card-desc">Traditional Nepali festival artwork combining custom Devanagari calligraphy, Durga eye iconography, kite silhouettes, and Himalayan temple vistas.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Print Designs Section -->
+  <section id="print-designs">
+    <div class="wrap">
+      <h2 class="sec reveal"><span class="editorial-italic">Print</span> Designs</h2>
+      <p class="sec-sub reveal">Tangible brand touchpoints engineered for real-world print production — starting with this custom dual-sided business card for Clever Hoot.</p>
+
+      <div class="print-grid reveal">
+        <!-- Card 1: Clever Hoot Business Card (Front Face) -->
+        <div class="print-card">
+          <div class="print-thumb graphic-item" data-src="images/clever-hoot-card-front.png" data-alt="Clever Hoot Business Card Front - Brand & Mascot Cover">
+            <img src="images/clever-hoot-card-front.png" alt="Clever Hoot Business Card Front - Brand & Mascot Cover" loading="lazy" decoding="async">
+            <div class="graphic-item-overlay">View Full Res ↗</div>
+          </div>
+          <div class="print-info">
+            <div class="print-tag-row">
+              <span class="graphic-client">Clever Hoot</span>
+              <span class="print-spec-pill">Front Cover</span>
+            </div>
+            <h3 class="print-card-title">Clever Hoot · Brand &amp; Mascot Cover</h3>
+            <p class="print-card-desc">Warm canary-yellow front face featuring the signature peeking owl mascot, heavy rounded wordmark, and subtle illustrated flying books background texture.</p>
+          </div>
+        </div>
+
+        <!-- Card 2: Clever Hoot Business Card (Reverse Side) -->
+        <div class="print-card">
+          <div class="print-thumb graphic-item" data-src="images/clever-hoot-card-back.jpg" data-alt="Clever Hoot Business Card Reverse - Librarian Contact & Details">
+            <img src="images/clever-hoot-card-back.jpg" alt="Clever Hoot Business Card Reverse - Librarian Contact & Details" loading="lazy" decoding="async">
+            <div class="graphic-item-overlay">View Full Res ↗</div>
+          </div>
+          <div class="print-info">
+            <div class="print-tag-row">
+              <span class="graphic-client">Clever Hoot</span>
+              <span class="print-spec-pill">Reverse Side</span>
+            </div>
+            <h3 class="print-card-title">Clever Hoot · Librarian Contact Details</h3>
+            <p class="print-card-desc">Functional back layout pairing custom black-and-white reader character art with clean typography for phone, email, and Austin address.</p>
           </div>
         </div>
       </div>
