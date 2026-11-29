@@ -2883,24 +2883,26 @@ body.dark .logo-source-btn:hover .logo-source-arrow {
 }
 
 /* ==========================================================================
-   PRINT DESIGNS SECTION — INTERACTIVE BUSINESS CARD SHOWCASE
+   PRINT DESIGNS SECTION — 3-COLUMN SHOWCASE GRID
    ========================================================================== */
 #print-designs {
   padding: 40px 0 95px;
 }
 
-.print-showcase {
-  max-width: 580px;
-  margin: 32px auto 0;
+.print-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 32px;
 }
 
-.print-showcase-card {
+.print-card {
   background: rgba(255, 255, 255, 0.95);
   border: 1.5px solid rgba(220, 235, 250, 0.9);
-  border-radius: 22px;
+  border-radius: 20px;
   overflow: hidden;
   box-shadow: 
-    0 16px 36px -8px rgba(35, 52, 70, 0.1),
+    0 12px 28px -6px rgba(35, 52, 70, 0.08),
     0 2px 6px rgba(0, 0, 0, 0.02);
   display: flex;
   flex-direction: column;
@@ -2909,76 +2911,20 @@ body.dark .logo-source-btn:hover .logo-source-arrow {
               border-color 0.28s ease;
 }
 
-.print-showcase-card:hover {
+.print-card:hover {
+  transform: translateY(-4px);
   border-color: #6186C8;
   box-shadow: 
-    0 24px 48px -10px rgba(97, 134, 200, 0.22),
-    0 4px 12px rgba(0, 0, 0, 0.03);
-}
-
-.print-showcase-toolbar {
-  padding: 14px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  border-bottom: 1px solid rgba(220, 235, 250, 0.8);
-  background: rgba(248, 250, 253, 0.7);
-}
-
-.print-switch-pills {
-  display: inline-flex;
-  background: rgba(225, 236, 248, 0.65);
-  border: 1px solid rgba(200, 220, 245, 0.8);
-  padding: 3px;
-  border-radius: 9999px;
-  gap: 3px;
-}
-
-.print-switch-btn {
-  border: none;
-  background: transparent;
-  padding: 6px 16px;
-  border-radius: 9999px;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: #475569;
-  cursor: pointer;
-  transition: all 0.22s ease;
-  user-select: none;
-}
-
-.print-switch-btn:hover {
-  color: #0f172a;
-}
-
-.print-switch-btn.active {
-  background: #ffffff;
-  color: #111827;
-  font-weight: 700;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-}
-
-.print-card-display {
-  padding: 22px 20px 12px;
-  display: flex;
-  justify-content: center;
-  background: #fbfbfc;
+    0 20px 40px -8px rgba(97, 134, 200, 0.22),
+    0 4px 10px rgba(0, 0, 0, 0.03);
 }
 
 .print-thumb {
   position: relative;
   width: 100%;
-  max-width: 480px;
   aspect-ratio: 1.75 / 1;
   overflow: hidden;
   background: #fdf5d6;
-  border-radius: 12px;
-  box-shadow: 
-    0 12px 28px -6px rgba(0, 0, 0, 0.12),
-    0 2px 6px rgba(0, 0, 0, 0.05);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -2994,7 +2940,7 @@ body.dark .logo-source-btn:hover .logo-source-arrow {
 }
 
 .print-thumb:hover img {
-  transform: scale(1.02);
+  transform: scale(1.03);
 }
 
 .print-thumb .graphic-item-overlay {
@@ -3007,7 +2953,7 @@ body.dark .logo-source-btn:hover .logo-source-arrow {
   justify-content: center;
   color: #ffffff;
   font-family: 'DM Sans', sans-serif;
-  font-size: 0.9rem;
+  font-size: 0.86rem;
   font-weight: 600;
   letter-spacing: 0.02em;
   transition: opacity 0.22s ease;
@@ -3019,56 +2965,132 @@ body.dark .logo-source-btn:hover .logo-source-arrow {
   opacity: 1;
 }
 
+/* Action bar below thumbnail for interactive switching & file link */
+.print-card-actions {
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: rgba(248, 250, 253, 0.85);
+  border-bottom: 1px solid rgba(220, 235, 250, 0.8);
+}
+
+.print-switch-pills {
+  display: inline-flex;
+  background: rgba(225, 236, 248, 0.7);
+  border: 1px solid rgba(200, 220, 245, 0.85);
+  padding: 2px;
+  border-radius: 9999px;
+  gap: 2px;
+}
+
+.print-switch-btn {
+  border: none;
+  background: transparent;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.print-switch-btn:hover {
+  color: #0f172a;
+}
+
+.print-switch-btn.active {
+  background: #ffffff;
+  color: #111827;
+  font-weight: 700;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.print-ai-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px 5px 8px;
+  background: #111827;
+  color: #ffffff !important;
+  border: 1px solid #111827;
+  border-radius: 9999px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.print-ai-btn:hover {
+  background: #1f2937;
+  border-color: #1f2937;
+  transform: translateY(-1px);
+}
+
+.print-ai-btn .logo-source-ai-pill {
+  width: 17px;
+  height: 17px;
+  border-radius: 4px;
+  font-size: 0.62rem;
+}
+
 .print-info {
-  padding: 18px 24px 22px;
+  padding: 14px 16px 18px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
+  flex-grow: 1;
   background: #ffffff;
 }
 
 .print-tag-row {
   display: flex;
   align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
   margin-bottom: 2px;
 }
 
 .print-card-title {
   font-family: 'DM Sans', sans-serif;
-  font-size: 1.15rem;
+  font-size: 1rem;
   font-weight: 700;
   color: #17242d;
-  line-height: 1.35;
+  line-height: 1.32;
   margin: 0;
 }
 
 .print-card-desc {
   font-family: 'DM Sans', sans-serif;
-  font-size: 0.86rem;
+  font-size: 0.8rem;
   color: #556877;
-  line-height: 1.52;
+  line-height: 1.46;
   margin: 0;
 }
 
 .print-spec-pill {
   font-family: 'DM Sans', sans-serif;
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 700;
   color: #6186C8;
   background: rgba(97, 134, 200, 0.1);
-  padding: 3px 9px;
-  border-radius: 6px;
+  padding: 2px 7px;
+  border-radius: 5px;
   letter-spacing: 0.02em;
 }
 
-body.dark .print-showcase-card {
+body.dark .print-card {
   background: #111422;
   border-color: rgba(255, 255, 255, 0.1);
 }
-body.dark .print-showcase-toolbar {
-  background: rgba(13, 16, 28, 0.7);
+body.dark .print-card-actions {
+  background: rgba(13, 16, 28, 0.75);
   border-bottom-color: rgba(255, 255, 255, 0.08);
 }
 body.dark .print-switch-pills {
@@ -3082,8 +3104,10 @@ body.dark .print-switch-btn.active {
   background: #ffffff;
   color: #111827;
 }
-body.dark .print-card-display {
-  background: #0c0e18;
+body.dark .print-ai-btn {
+  background: #ffffff;
+  color: #111827 !important;
+  border-color: #ffffff;
 }
 body.dark .print-info {
   background: #111422;
@@ -3093,27 +3117,6 @@ body.dark .print-card-title {
 }
 body.dark .print-card-desc {
   color: #94a3b8;
-}
-
-@media (max-width: 640px) {
-  .print-showcase-toolbar {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
-  }
-  .print-switch-pills {
-    display: flex;
-  }
-  .print-switch-btn {
-    flex: 1;
-    text-align: center;
-  }
-  .print-card-display {
-    padding: 16px 14px 10px;
-  }
-  .print-info {
-    padding: 14px 16px 18px;
-  }
 }
 
 /* Lightbox Modal for Native Resolution View */
@@ -3496,10 +3499,12 @@ body.dark .print-card-desc {
 }
 
 @media (max-width: 900px) and (min-width: 769px) {
-  .graphic-grid { grid-template-columns: repeat(2, 1fr); }
+  .graphic-grid,
+  .poster-grid,
+  .print-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
-/* Mobile Swipeable Horizontal Carousel for Social Media & Posters */
+/* Mobile Swipeable Horizontal Carousel for Social Media, Posters & Print */
 @media (max-width: 768px) {
   .mobile-swipe-indicator {
     display: inline-flex;
@@ -3527,7 +3532,8 @@ body.dark .print-card-desc {
   }
 
   .graphic-grid,
-  .poster-grid {
+  .poster-grid,
+  .print-grid {
     display: flex !important;
     flex-direction: row !important;
     flex-wrap: nowrap !important;
@@ -3541,7 +3547,8 @@ body.dark .print-card-desc {
     scrollbar-width: none !important;
   }
   .graphic-grid::-webkit-scrollbar,
-  .poster-grid::-webkit-scrollbar {
+  .poster-grid::-webkit-scrollbar,
+  .print-grid::-webkit-scrollbar {
     display: none !important;
   }
 
@@ -3557,6 +3564,14 @@ body.dark .print-card-desc {
     flex: 0 0 76vw !important;
     max-width: 280px !important;
     min-width: 230px !important;
+    scroll-snap-align: center !important;
+    margin: 0 !important;
+  }
+
+  .print-card {
+    flex: 0 0 82vw !important;
+    max-width: 320px !important;
+    min-width: 260px !important;
     scroll-snap-align: center !important;
     margin: 0 !important;
   }
@@ -4059,46 +4074,51 @@ body.dark .print-card-desc {
       <h2 class="sec reveal"><span class="editorial-italic">Print</span> Designs</h2>
       <p class="sec-sub reveal">Tangible brand touchpoints engineered for real-world print production — custom business cards, tactile finishes, and physical stationery.</p>
 
-      <div class="print-showcase reveal">
-        <!-- Interactive Showcase Card -->
-        <div class="print-showcase-card">
-          <!-- Top Control Bar: Side Switcher & Illustrator File Button -->
-          <div class="print-showcase-toolbar">
+      <div class="mobile-swipe-indicator" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        <span>Swipe to explore</span>
+      </div>
+
+      <div class="print-grid reveal" id="print-grid">
+        <!-- Print Card 1: Clever Hoot Business Card -->
+        <div class="print-card">
+          <!-- Thumbnail with hover zoom and lightbox overlay -->
+          <div class="print-thumb graphic-item" id="print-card-thumb" data-src="images/clever-hoot-card-front.jpg" data-alt="Clever Hoot Business Card Front - Brand & Mascot Cover">
+            <img id="print-card-img" src="images/clever-hoot-card-front.jpg" alt="Clever Hoot Business Card Front - Brand & Mascot Cover" loading="lazy" decoding="async">
+            <div class="graphic-item-overlay">View Full Res ↗</div>
+          </div>
+
+          <!-- Interactive Action Bar: Front/Back switcher + Illustrator link -->
+          <div class="print-card-actions">
             <div class="print-switch-pills" role="tablist" aria-label="Business card sides">
-              <button class="print-switch-btn active" id="card-btn-front" onclick="switchCardSide('front')" role="tab" aria-selected="true" aria-controls="print-card-view">
-                <span>Front Side</span>
+              <button class="print-switch-btn active" id="card-btn-front" onclick="switchCardSide('front')" role="tab" aria-selected="true" aria-controls="print-card-thumb">
+                <span>Front</span>
               </button>
-              <button class="print-switch-btn" id="card-btn-back" onclick="switchCardSide('back')" role="tab" aria-selected="false" aria-controls="print-card-view">
-                <span>Back Side</span>
+              <button class="print-switch-btn" id="card-btn-back" onclick="switchCardSide('back')" role="tab" aria-selected="false" aria-controls="print-card-thumb">
+                <span>Back</span>
               </button>
             </div>
 
-            <a class="logo-source-btn" href="https://drive.google.com/file/d/1g5Yla6AsHrK6g84eB4J78eh6Cl-J4emo/view?usp=sharing" target="_blank" rel="noopener" aria-label="Illustrator File for Clever Hoot Business Card">
+            <a class="print-ai-btn" href="https://drive.google.com/file/d/1g5Yla6AsHrK6g84eB4J78eh6Cl-J4emo/view?usp=sharing" target="_blank" rel="noopener" aria-label="Illustrator Vector File for Clever Hoot Business Card">
               <span class="logo-source-ai-pill">Ai</span>
-              <span>Illustrator File</span>
-              <span class="logo-source-arrow" aria-hidden="true">↗</span>
+              <span>Illustrator</span>
+              <span style="font-size: 0.72rem;">↗</span>
             </a>
           </div>
 
-          <!-- Main Interactive Card Image Container -->
-          <div class="print-card-display">
-            <div class="print-thumb graphic-item" id="print-card-thumb" data-src="images/clever-hoot-card-front.jpg" data-alt="Clever Hoot Business Card Front - Brand & Mascot Cover">
-              <img id="print-card-img" src="images/clever-hoot-card-front.jpg" alt="Clever Hoot Business Card Front - Brand & Mascot Cover" loading="lazy" decoding="async">
-              <div class="graphic-item-overlay">View Full Res ↗</div>
-            </div>
-          </div>
-
-          <!-- Info & Story Strip -->
+          <!-- Info & Specs -->
           <div class="print-info">
             <div class="print-tag-row">
               <span class="graphic-client">Clever Hoot</span>
-              <span class="print-spec-pill" id="print-side-badge">Front Face · Brand Cover</span>
-              <span class="print-spec-pill">3.5″ × 2″ Matte Print</span>
+              <span class="print-spec-pill" id="print-side-badge">Front · Brand Cover</span>
+              <span class="print-spec-pill">3.5″ × 2″ Matte</span>
             </div>
             <h3 class="print-card-title" id="print-side-title">Clever Hoot · Brand &amp; Mascot Cover</h3>
             <p class="print-card-desc" id="print-side-desc">Warm canary-yellow front face featuring the signature peeking owl mascot, heavy rounded wordmark, and subtle illustrated flying books background texture.</p>
           </div>
         </div>
+
+        <!-- Future Print Cards (02, 03, etc.) can be placed here directly following the same .print-card structure -->
       </div>
     </div>
   </section>
@@ -5195,14 +5215,32 @@ document.addEventListener('click', function(e) {
     });
   }
 
-  // 3. Print Designs: Only cycles Front & Back of the business card
-  var printThumb = document.getElementById('print-card-thumb');
-  if (printThumb) {
-    printThumb.addEventListener('click', function(e) {
+  // 3. Print Designs: Scoped exclusively to print designs (no cross-pollution)
+  var printSection = document.getElementById('print-designs');
+  if (printSection) {
+    printSection.addEventListener('click', function(e) {
+      var item = e.target.closest('.graphic-item');
+      if (!item) return;
       e.preventDefault();
-      var currentSrc = printThumb.getAttribute('data-src') || '';
-      var startIdx = (currentSrc.indexOf('card-back') !== -1) ? 1 : 0;
-      openLightboxWithGallery(printGalleryItems, startIdx);
+
+      // If clicking the Clever Hoot Business Card, cycle its Front & Back
+      if (item.id === 'print-card-thumb' || (item.getAttribute('data-src') && item.getAttribute('data-src').indexOf('clever-hoot') !== -1)) {
+        var currentSrc = item.getAttribute('data-src') || '';
+        var startIdx = (currentSrc.indexOf('card-back') !== -1) ? 1 : 0;
+        openLightboxWithGallery(printGalleryItems, startIdx);
+        return;
+      }
+
+      // If clicking any other print item added to the grid in the future
+      var allPrintItems = Array.from(printSection.querySelectorAll('.graphic-item'));
+      var printGallery = allPrintItems.map(function(el) {
+        return {
+          src: el.getAttribute('data-src') || (el.querySelector('img') && el.querySelector('img').getAttribute('src')),
+          alt: el.getAttribute('data-alt') || (el.querySelector('img') && el.querySelector('img').getAttribute('alt')) || ''
+        };
+      });
+      var idx = allPrintItems.indexOf(item);
+      openLightboxWithGallery(printGallery, idx >= 0 ? idx : 0);
     });
   }
 
