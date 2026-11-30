@@ -4510,7 +4510,44 @@ body.dark .brand-slot-file {
           </div>
         </div>
 
-        <!-- Future Print Cards (02, 03, etc.) can be placed here directly following the same .print-card structure -->
+        <!-- Print Card 2: Burger House Packaging Dieline -->
+        <div class="print-card">
+          <div class="print-thumb graphic-item" id="print-burger-thumb" style="background: #f8f9fb;" data-src="images/burger-house-dieline.png" data-alt="Burger House Packaging Box Dieline (110mm x 50mm x 110mm)">
+            <img id="print-burger-img" src="images/burger-house-dieline.png" alt="Burger House Packaging Box Dieline (110mm x 50mm x 110mm)" loading="lazy" decoding="async" style="object-fit: contain; padding: 10px;">
+            <div class="graphic-item-overlay">View Full Res ↗</div>
+          </div>
+
+          <!-- Interactive Action Bar: Dieline/Mockup switcher + Illustrator link -->
+          <div class="print-card-actions">
+            <div class="print-switch-pills" role="tablist" aria-label="Burger House packaging views">
+              <button class="print-switch-btn active" id="burger-btn-dieline" onclick="switchBurgerBoxView('dieline')" role="tab" aria-selected="true" aria-controls="print-burger-thumb">
+                <span>Dieline</span>
+              </button>
+              <button class="print-switch-btn" id="burger-btn-mockup" onclick="switchBurgerBoxView('mockup')" role="tab" aria-selected="false" aria-controls="print-burger-thumb">
+                <span>Mockup</span>
+              </button>
+            </div>
+
+            <a class="print-ai-btn" href="https://drive.google.com/file/d/14N2l5-hdr9QALVajChdysfjv-V3Op3gP/view?usp=sharing" target="_blank" rel="noopener" aria-label="Illustrator Vector File for Burger House Packaging Dieline">
+              <span class="logo-source-ai-pill">Ai</span>
+              <span>Illustrator</span>
+              <span style="font-size: 0.72rem;">↗</span>
+            </a>
+          </div>
+
+          <!-- Info & Specs -->
+          <div class="print-info">
+            <div class="print-tag-row">
+              <span class="graphic-client">Burger House</span>
+              <span class="print-spec-pill" id="burger-view-badge">Dieline · Packaging</span>
+              <span class="print-spec-pill">110 × 50 × 110 mm</span>
+            </div>
+            <h3 class="print-card-title" id="burger-view-title">Burger House · Packaging Box Dieline</h3>
+            <p class="print-card-desc" id="burger-view-desc">Height: 110mm · Depth: 50mm · Width: 110mm — Custom burger box dieline engineered for print production with illustrated food pattern, brand typography, and fold/cut guides.</p>
+          </div>
+        </div>
+
+        <!-- Future Print Cards (03, etc.) can be placed here directly following the same .print-card structure -->
       </div>
     </div>
   </section>
@@ -6000,6 +6037,51 @@ document.addEventListener('click', function(e) {
         if (badge) badge.textContent = 'Reverse Face · Staff Details';
         if (title) title.innerHTML = 'Clever Hoot · Librarian Contact Details';
         if (desc) desc.textContent = 'Functional back layout pairing custom black-and-white reader character art with clean typography for phone, email, and Austin address.';
+      }
+      img.style.opacity = '1';
+    }, 150);
+  };
+
+  // Interactive Burger House Packaging Switcher (Dieline / Mockup)
+  window.switchBurgerBoxView = function(view) {
+    if (window.SoundFX && typeof window.SoundFX.pop === 'function') {
+      window.SoundFX.pop();
+    }
+    var img = document.getElementById('print-burger-img');
+    var thumb = document.getElementById('print-burger-thumb');
+    var btnDieline = document.getElementById('burger-btn-dieline');
+    var btnMockup = document.getElementById('burger-btn-mockup');
+    var badge = document.getElementById('burger-view-badge');
+    var title = document.getElementById('burger-view-title');
+    var desc = document.getElementById('burger-view-desc');
+    if (!img || !thumb) return;
+
+    img.style.opacity = '0';
+    setTimeout(function() {
+      if (view === 'dieline') {
+        img.src = 'images/burger-house-dieline.png';
+        img.alt = 'Burger House Packaging Box Dieline (110mm x 50mm x 110mm)';
+        img.style.objectFit = 'contain';
+        img.style.padding = '10px';
+        thumb.setAttribute('data-src', 'images/burger-house-dieline.png');
+        thumb.setAttribute('data-alt', 'Burger House Packaging Box Dieline (110mm x 50mm x 110mm)');
+        if (btnDieline) { btnDieline.classList.add('active'); btnDieline.setAttribute('aria-selected', 'true'); }
+        if (btnMockup) { btnMockup.classList.remove('active'); btnMockup.setAttribute('aria-selected', 'false'); }
+        if (badge) badge.textContent = 'Dieline · Packaging';
+        if (title) title.innerHTML = 'Burger House · Packaging Box Dieline';
+        if (desc) desc.textContent = 'Height: 110mm · Depth: 50mm · Width: 110mm — Custom burger box dieline engineered for print production with illustrated food pattern, brand typography, and fold/cut guides.';
+      } else {
+        img.src = 'images/burger-house-mockup.jpg';
+        img.alt = 'Burger House Packaging Box 3D Mockup (110mm x 50mm x 110mm)';
+        img.style.objectFit = 'cover';
+        img.style.padding = '0';
+        thumb.setAttribute('data-src', 'images/burger-house-mockup.jpg');
+        thumb.setAttribute('data-alt', 'Burger House Packaging Box 3D Mockup (110mm x 50mm x 110mm)');
+        if (btnMockup) { btnMockup.classList.add('active'); btnMockup.setAttribute('aria-selected', 'true'); }
+        if (btnDieline) { btnDieline.classList.remove('active'); btnDieline.setAttribute('aria-selected', 'false'); }
+        if (badge) badge.textContent = 'Mockup · 3D Preview';
+        if (title) title.innerHTML = 'Burger House · 3D Packaging Mockup';
+        if (desc) desc.textContent = 'Height: 110mm · Depth: 50mm · Width: 110mm — Folded 3D packaging mockup showcasing the Burger House box design in real-world presentation.';
       }
       img.style.opacity = '1';
     }, 150);
