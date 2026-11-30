@@ -686,8 +686,8 @@ a { color: inherit; }
 /* Giant ultra-light hairline numerals matching reference exactly */
 .what-num {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: clamp(8.2rem, 10.8vw, 11.2rem);
-  font-weight: 100;
+  font-size: clamp(7.2rem, 9.6vw, 10rem);
+  font-weight: 700;
   line-height: 0.76;
   letter-spacing: -0.06em;
   color: #111827;
@@ -704,7 +704,7 @@ a { color: inherit; }
 
 .what-title {
   font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 1.05rem;
+  font-size: 1.12rem;
   font-weight: 800;
   color: #111827;
   text-transform: uppercase;
@@ -714,15 +714,15 @@ a { color: inherit; }
 }
 
 .what-line {
-  width: 28px;
-  height: 1.5px;
+  width: 34px;
+  height: 2px;
   background: #111827;
   margin-bottom: 8px;
 }
 
 .what-sub {
   font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 0.82rem;
+  font-size: 0.94rem;
   font-weight: 600;
   color: #111827;
   line-height: 1.35;
@@ -732,12 +732,12 @@ a { color: inherit; }
 
 .what-desc {
   font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 0.74rem;
-  font-weight: 400;
-  color: #71717a;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: #475569;
   line-height: 1.45;
   margin: 0;
-  max-width: 220px;
+  max-width: 260px;
   min-height: 44px;
 }
 
@@ -4105,7 +4105,7 @@ body.dark .brand-slot-file {
   <!-- Section: Brand Identity Case Study -->
   <section id="brand-case-study">
     <div class="wrap">
-      <h2 class="sec reveal"><span class="editorial-italic">Brand</span> Identity Case Study</h2>
+      <h2 class="sec reveal"><span class="editorial-italic">Brand</span> Identity</h2>
 
       <div class="brand-board reveal">
 
@@ -4523,8 +4523,11 @@ body.dark .brand-slot-file {
               <button class="print-switch-btn active" id="burger-btn-dieline" onclick="switchBurgerBoxView('dieline')" role="tab" aria-selected="true" aria-controls="print-burger-thumb">
                 <span>Dieline</span>
               </button>
-              <button class="print-switch-btn" id="burger-btn-mockup" onclick="switchBurgerBoxView('mockup')" role="tab" aria-selected="false" aria-controls="print-burger-thumb">
-                <span>Mockup</span>
+              <button class="print-switch-btn" id="burger-btn-mockup1" onclick="switchBurgerBoxView('mockup1')" role="tab" aria-selected="false" aria-controls="print-burger-thumb">
+                <span>Mockup 1</span>
+              </button>
+              <button class="print-switch-btn" id="burger-btn-mockup2" onclick="switchBurgerBoxView('mockup2')" role="tab" aria-selected="false" aria-controls="print-burger-thumb">
+                <span>Mockup 2</span>
               </button>
             </div>
 
@@ -6042,7 +6045,7 @@ document.addEventListener('click', function(e) {
     }, 150);
   };
 
-  // Interactive Burger House Packaging Switcher (Dieline / Mockup)
+  // Interactive Burger House Packaging Switcher (Dieline / Mockup 1 / Mockup 2)
   window.switchBurgerBoxView = function(view) {
     if (window.SoundFX && typeof window.SoundFX.pop === 'function') {
       window.SoundFX.pop();
@@ -6050,11 +6053,16 @@ document.addEventListener('click', function(e) {
     var img = document.getElementById('print-burger-img');
     var thumb = document.getElementById('print-burger-thumb');
     var btnDieline = document.getElementById('burger-btn-dieline');
-    var btnMockup = document.getElementById('burger-btn-mockup');
+    var btnMockup1 = document.getElementById('burger-btn-mockup1');
+    var btnMockup2 = document.getElementById('burger-btn-mockup2');
     var badge = document.getElementById('burger-view-badge');
     var title = document.getElementById('burger-view-title');
     var desc = document.getElementById('burger-view-desc');
     if (!img || !thumb) return;
+
+    [btnDieline, btnMockup1, btnMockup2].forEach(function(btn) {
+      if (btn) { btn.classList.remove('active'); btn.setAttribute('aria-selected', 'false'); }
+    });
 
     img.style.opacity = '0';
     setTimeout(function() {
@@ -6063,26 +6071,36 @@ document.addEventListener('click', function(e) {
         img.alt = 'Burger House Packaging Box Dieline (110mm x 50mm x 110mm)';
         img.style.objectFit = 'contain';
         img.style.padding = '10px';
+        thumb.style.background = '#f8f9fb';
         thumb.setAttribute('data-src', 'images/burger-house-dieline.png?v=2');
         thumb.setAttribute('data-alt', 'Burger House Packaging Box Dieline (110mm x 50mm x 110mm)');
         if (btnDieline) { btnDieline.classList.add('active'); btnDieline.setAttribute('aria-selected', 'true'); }
-        if (btnMockup) { btnMockup.classList.remove('active'); btnMockup.setAttribute('aria-selected', 'false'); }
         if (badge) badge.textContent = 'Dieline · Packaging';
         if (title) title.innerHTML = 'Burger House · Packaging Box Dieline';
-        if (desc) desc.textContent = 'Height: 110mm · Depth: 50mm · Width: 110mm';
+      } else if (view === 'mockup1') {
+        img.src = 'images/burger-house-mockup-1.jpg';
+        img.alt = 'Burger House Packaging Box Mockup - Front View (110mm x 50mm x 110mm)';
+        img.style.objectFit = 'contain';
+        img.style.padding = '0';
+        thumb.style.background = '#f4f4f6';
+        thumb.setAttribute('data-src', 'images/burger-house-mockup-1.jpg');
+        thumb.setAttribute('data-alt', 'Burger House Packaging Box Mockup - Front View (110mm x 50mm x 110mm)');
+        if (btnMockup1) { btnMockup1.classList.add('active'); btnMockup1.setAttribute('aria-selected', 'true'); }
+        if (badge) badge.textContent = 'Mockup 1 · Front View';
+        if (title) title.innerHTML = 'Burger House · 3D Packaging Mockup';
       } else {
-        img.src = 'images/burger-house-mockup.jpg';
-        img.alt = 'Burger House Packaging Box 3D Mockup (110mm x 50mm x 110mm)';
+        img.src = 'images/burger-house-mockup-2.jpg';
+        img.alt = 'Burger House Packaging Box Mockup - Top Pattern View (110mm x 50mm x 110mm)';
         img.style.objectFit = 'cover';
         img.style.padding = '0';
-        thumb.setAttribute('data-src', 'images/burger-house-mockup.jpg');
-        thumb.setAttribute('data-alt', 'Burger House Packaging Box 3D Mockup (110mm x 50mm x 110mm)');
-        if (btnMockup) { btnMockup.classList.add('active'); btnMockup.setAttribute('aria-selected', 'true'); }
-        if (btnDieline) { btnDieline.classList.remove('active'); btnDieline.setAttribute('aria-selected', 'false'); }
-        if (badge) badge.textContent = 'Mockup · 3D Preview';
+        thumb.style.background = '#f4f4f6';
+        thumb.setAttribute('data-src', 'images/burger-house-mockup-2.jpg');
+        thumb.setAttribute('data-alt', 'Burger House Packaging Box Mockup - Top Pattern View (110mm x 50mm x 110mm)');
+        if (btnMockup2) { btnMockup2.classList.add('active'); btnMockup2.setAttribute('aria-selected', 'true'); }
+        if (badge) badge.textContent = 'Mockup 2 · Top View';
         if (title) title.innerHTML = 'Burger House · 3D Packaging Mockup';
-        if (desc) desc.textContent = 'Height: 110mm · Depth: 50mm · Width: 110mm';
       }
+      if (desc) desc.textContent = 'Height: 110mm · Depth: 50mm · Width: 110mm';
       img.style.opacity = '1';
     }, 150);
   };
