@@ -2895,7 +2895,7 @@ body.dark .logo-source-btn:hover .logo-source-arrow {
 
 .print-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 24px;
   margin-top: 32px;
 }
@@ -2926,7 +2926,7 @@ body.dark .logo-source-btn:hover .logo-source-arrow {
 .print-thumb {
   position: relative;
   width: 100%;
-  aspect-ratio: 1.75 / 1;
+  aspect-ratio: 1.45 / 1;
   overflow: hidden;
   background: #fdf5d6;
   cursor: pointer;
@@ -4506,14 +4506,14 @@ body.dark .brand-slot-file {
               <span class="print-spec-pill">3.5″ × 2″ Matte</span>
             </div>
             <h3 class="print-card-title" id="print-side-title">Clever Hoot · Brand &amp; Mascot Cover</h3>
-            <p class="print-card-desc" id="print-side-desc">Warm canary-yellow front face featuring the signature peeking owl mascot, heavy rounded wordmark, and subtle illustrated flying books background texture.</p>
+            <p class="print-card-desc" id="print-side-desc" style="display: none;"></p>
           </div>
         </div>
 
         <!-- Print Card 2: Burger House Packaging Dieline -->
         <div class="print-card">
-          <div class="print-thumb graphic-item" id="print-burger-thumb" style="background: #f8f9fb;" data-src="images/burger-house-dieline.png" data-alt="Burger House Packaging Box Dieline (110mm x 50mm x 110mm)">
-            <img id="print-burger-img" src="images/burger-house-dieline.png" alt="Burger House Packaging Box Dieline (110mm x 50mm x 110mm)" loading="lazy" decoding="async" style="object-fit: contain; padding: 10px;">
+          <div class="print-thumb graphic-item" id="print-burger-thumb" style="background: #f8f9fb;" data-src="images/burger-house-dieline.png?v=2" data-alt="Burger House Packaging Box Dieline (110mm x 50mm x 110mm)">
+            <img id="print-burger-img" src="images/burger-house-dieline.png?v=2" alt="Burger House Packaging Box Dieline (110mm x 50mm x 110mm)" loading="lazy" decoding="async" style="object-fit: contain; padding: 10px;">
             <div class="graphic-item-overlay">View Full Res ↗</div>
           </div>
 
@@ -4543,7 +4543,7 @@ body.dark .brand-slot-file {
               <span class="print-spec-pill">110 × 50 × 110 mm</span>
             </div>
             <h3 class="print-card-title" id="burger-view-title">Burger House · Packaging Box Dieline</h3>
-            <p class="print-card-desc" id="burger-view-desc">Height: 110mm · Depth: 50mm · Width: 110mm — Custom burger box dieline engineered for print production with illustrated food pattern, brand typography, and fold/cut guides.</p>
+            <p class="print-card-desc" id="burger-view-desc">Height: 110mm · Depth: 50mm · Width: 110mm</p>
           </div>
         </div>
 
@@ -6059,17 +6059,17 @@ document.addEventListener('click', function(e) {
     img.style.opacity = '0';
     setTimeout(function() {
       if (view === 'dieline') {
-        img.src = 'images/burger-house-dieline.png';
+        img.src = 'images/burger-house-dieline.png?v=2';
         img.alt = 'Burger House Packaging Box Dieline (110mm x 50mm x 110mm)';
         img.style.objectFit = 'contain';
         img.style.padding = '10px';
-        thumb.setAttribute('data-src', 'images/burger-house-dieline.png');
+        thumb.setAttribute('data-src', 'images/burger-house-dieline.png?v=2');
         thumb.setAttribute('data-alt', 'Burger House Packaging Box Dieline (110mm x 50mm x 110mm)');
         if (btnDieline) { btnDieline.classList.add('active'); btnDieline.setAttribute('aria-selected', 'true'); }
         if (btnMockup) { btnMockup.classList.remove('active'); btnMockup.setAttribute('aria-selected', 'false'); }
         if (badge) badge.textContent = 'Dieline · Packaging';
         if (title) title.innerHTML = 'Burger House · Packaging Box Dieline';
-        if (desc) desc.textContent = 'Height: 110mm · Depth: 50mm · Width: 110mm — Custom burger box dieline engineered for print production with illustrated food pattern, brand typography, and fold/cut guides.';
+        if (desc) desc.textContent = 'Height: 110mm · Depth: 50mm · Width: 110mm';
       } else {
         img.src = 'images/burger-house-mockup.jpg';
         img.alt = 'Burger House Packaging Box 3D Mockup (110mm x 50mm x 110mm)';
@@ -6081,7 +6081,7 @@ document.addEventListener('click', function(e) {
         if (btnDieline) { btnDieline.classList.remove('active'); btnDieline.setAttribute('aria-selected', 'false'); }
         if (badge) badge.textContent = 'Mockup · 3D Preview';
         if (title) title.innerHTML = 'Burger House · 3D Packaging Mockup';
-        if (desc) desc.textContent = 'Height: 110mm · Depth: 50mm · Width: 110mm — Folded 3D packaging mockup showcasing the Burger House box design in real-world presentation.';
+        if (desc) desc.textContent = 'Height: 110mm · Depth: 50mm · Width: 110mm';
       }
       img.style.opacity = '1';
     }, 150);
