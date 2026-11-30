@@ -3144,7 +3144,15 @@ body.dark .brand-board {
   background: transparent;
 }
 
-/* Row 1: Intro Copy + Hero Image Holder */
+/* Row 1: Top Header (Title + 01) + Intro Copy + Hero Image Holder */
+.brand-intro-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+}
+
 .brand-intro-row {
   display: grid;
   grid-template-columns: 0.95fr 1.15fr;
@@ -4191,17 +4199,18 @@ body.dark .brand-slot-file {
   <section id="brand-case-study">
     <div class="wrap">
       <h2 class="sec reveal"><span class="editorial-italic">Brand</span> Identity Case Study</h2>
-      <p class="sec-sub reveal">Sadiksha Overseas — a cohesive overseas recruitment identity built from strategy to stationery, candidate credentials, and global hiring campaigns.</p>
 
       <div class="brand-board reveal">
+
+        <!-- Row 1 Top: Sadiksha Overseas + 01 aligned -->
+        <div class="brand-intro-top">
+          <h3 class="brand-intro-title">Sadiksha Overseas</h3>
+          <span class="brand-chapter-num">01</span>
+        </div>
 
         <!-- Row 1: Brand Overview + Hero Image Slot 01 -->
         <div class="brand-intro-row">
           <div class="brand-intro-copy">
-            <div>
-              <h3 class="brand-intro-title">Sadiksha Overseas</h3>
-              <div class="brand-intro-sub">( Overseas Recruitment )</div>
-            </div>
 
             <div class="brand-intro-block">
               <h4>Project goal:</h4>
@@ -4216,7 +4225,6 @@ body.dark .brand-slot-file {
           </div>
 
           <div class="brand-hero-col">
-            <span class="brand-chapter-num">01</span>
             <div class="brand-slot brand-slot--hero">
               <img src="images/brand-01.jpg" alt="Sadiksha Overseas - Hero Brand Mockup" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('is-empty')">
               <div class="brand-slot-placeholder">
