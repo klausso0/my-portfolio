@@ -2743,6 +2743,126 @@ body.dark .logo-source-btn:hover .logo-source-arrow {
 /* ==========================================================================
    POSTER DESIGNS SECTION — 3-COLUMN SHOWCASE
    ========================================================================== */
+
+/* ==========================================================================
+   THUMBNAIL DESIGNS SECTION — 3-COLUMN 16:9 SHOWCASE
+   ========================================================================== */
+#thumbnail-designs {
+  padding: 40px 0 95px;
+}
+
+.thumbnail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.thumbnail-card {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1.5px solid rgba(220, 235, 250, 0.9);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow:
+    0 12px 28px -6px rgba(35, 52, 70, 0.08),
+    0 2px 6px rgba(0, 0, 0, 0.02);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+              box-shadow 0.28s ease,
+              border-color 0.28s ease;
+}
+
+.thumbnail-card:hover {
+  transform: translateY(-4px);
+  border-color: #6186C8;
+  box-shadow:
+    0 20px 40px -8px rgba(97, 134, 200, 0.22),
+    0 4px 10px rgba(0, 0, 0, 0.03);
+}
+
+.thumbnail-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #0f172a;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.thumbnail-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.thumbnail-thumb:hover img {
+  transform: scale(1.03);
+}
+
+.thumbnail-thumb .graphic-item-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  transition: opacity 0.22s ease;
+}
+
+.thumbnail-thumb:hover .graphic-item-overlay {
+  opacity: 1;
+}
+
+body.dark .thumbnail-card {
+  background: rgba(20, 24, 38, 0.95);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 990px) {
+  .thumbnail-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .thumbnail-grid {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch !important;
+    gap: 16px !important;
+    padding: 8px 16px 20px !important;
+    margin: 10px -16px 0 !important;
+    scrollbar-width: none !important;
+  }
+  .thumbnail-grid::-webkit-scrollbar {
+    display: none !important;
+  }
+  .thumbnail-card {
+    flex: 0 0 82vw !important;
+    max-width: 340px !important;
+    min-width: 260px !important;
+    scroll-snap-align: center !important;
+    margin: 0 !important;
+  }
+}
+
 #poster-designs {
   padding: 40px 0 95px;
 }
@@ -4460,6 +4580,44 @@ body.dark .brand-slot-file {
     </div>
   </section>
 
+  <!-- Thumbnail Designs Section -->
+  <section id="thumbnail-designs">
+    <div class="wrap">
+      <h2 class="sec reveal"><span class="editorial-italic">Thumbnail</span> Designs</h2>
+      <p class="sec-sub reveal">High-contrast YouTube thumbnails designed to grab attention and earn the click at a glance.</p>
+      <div class="mobile-swipe-indicator" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        <span>Swipe to explore</span>
+      </div>
+
+      <div class="thumbnail-grid reveal">
+        <!-- Thumbnail 1 -->
+        <div class="thumbnail-card">
+          <div class="thumbnail-thumb graphic-item" data-src="images/thumbnail-01.jpg" data-alt="Toxic Voice Chat - YouTube Thumbnail">
+            <img src="images/thumbnail-01.jpg" alt="Toxic Voice Chat - YouTube Thumbnail" loading="lazy" decoding="async">
+            <div class="graphic-item-overlay">View Full Res ↗</div>
+          </div>
+        </div>
+
+        <!-- Thumbnail 2 -->
+        <div class="thumbnail-card">
+          <div class="thumbnail-thumb graphic-item" data-src="images/thumbnail-02.jpg" data-alt="Top 10 Ladder Decks - Clash Royale Thumbnail">
+            <img src="images/thumbnail-02.jpg" alt="Top 10 Ladder Decks - Clash Royale Thumbnail" loading="lazy" decoding="async">
+            <div class="graphic-item-overlay">View Full Res ↗</div>
+          </div>
+        </div>
+
+        <!-- Thumbnail 3 -->
+        <div class="thumbnail-card">
+          <div class="thumbnail-thumb graphic-item" data-src="images/thumbnail-03.jpg" data-alt="New Hog Deck - Clash Royale Thumbnail">
+            <img src="images/thumbnail-03.jpg" alt="New Hog Deck - Clash Royale Thumbnail" loading="lazy" decoding="async">
+            <div class="graphic-item-overlay">View Full Res ↗</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Print Designs Section -->
   <section id="print-designs">
     <div class="wrap">
@@ -5646,6 +5804,25 @@ document.addEventListener('click', function(e) {
   }
 
   // 3. Print Designs: Scoped exclusively to print designs (no cross-pollution)
+  // Thumbnail Designs: Scoped gallery
+  var thumbnailSection = document.getElementById('thumbnail-designs');
+  if (thumbnailSection) {
+    thumbnailSection.addEventListener('click', function(e) {
+      var item = e.target.closest('.graphic-item');
+      if (!item) return;
+      e.preventDefault();
+      var allThumbItems = Array.from(thumbnailSection.querySelectorAll('.graphic-item'));
+      var thumbGallery = allThumbItems.map(function(el) {
+        return {
+          src: el.getAttribute('data-src') || (el.querySelector('img') && el.querySelector('img').getAttribute('src')),
+          alt: el.getAttribute('data-alt') || (el.querySelector('img') && el.querySelector('img').getAttribute('alt')) || ''
+        };
+      });
+      var idx = allThumbItems.indexOf(item);
+      openLightboxWithGallery(thumbGallery, idx >= 0 ? idx : 0);
+    });
+  }
+
   var printSection = document.getElementById('print-designs');
   if (printSection) {
     printSection.addEventListener('click', function(e) {
