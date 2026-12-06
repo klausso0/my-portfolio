@@ -3724,6 +3724,13 @@ body.dark .brand-slot-file {
 .video-player-container.is-square {
   aspect-ratio: 1 / 1;
 }
+.video-player-container.is-landscape {
+  aspect-ratio: 16 / 9;
+}
+.video-carousel-wrap.is-landscape {
+  max-width: 560px;
+  width: 100%;
+}
 .video-player-container video {
   width: 100%;
   height: 100%;
@@ -4749,6 +4756,7 @@ body.dark .brand-slot-file {
             <div class="video-nav-numbers" id="video-nav-numbers">
               <button class="video-num-btn active" data-index="0" title="Watch Edit #1">1</button>
               <button class="video-num-btn" data-index="1" title="Watch Edit #2">2</button>
+              <button class="video-num-btn" data-index="2" title="Watch Edit #3 (Dream Next)">3</button>
             </div>
             <button class="video-nav-btn" id="video-next" aria-label="Next video">›</button>
           </div>
@@ -5745,6 +5753,22 @@ document.addEventListener('click', function(e) {
   var currentGallery = [];
   var currentIndex = 0;
 
+  videoEl.addEventListener('loadedmetadata', function() {
+    var item = videoList[currentIndex];
+    if (!item || item.aspect !== 'auto' || !videoEl.videoWidth || !videoEl.videoHeight) return;
+    var r = videoEl.videoWidth / videoEl.videoHeight;
+    var sq = (r >= 0.85 && r <= 1.2);
+    var ls = (r > 1.2);
+    if (wrapEl) {
+      wrapEl.classList.toggle('is-square', sq);
+      wrapEl.classList.toggle('is-landscape', ls);
+    }
+    if (playerContainer) {
+      playerContainer.classList.toggle('is-square', sq);
+      playerContainer.classList.toggle('is-landscape', ls);
+    }
+  });
+
   var printGalleryItems = [
     { src: 'images/clever-hoot-card-front.jpg', alt: 'Clever Hoot Business Card Front - Brand & Mascot Cover' },
     { src: 'images/clever-hoot-card-back.jpg', alt: 'Clever Hoot Business Card Reverse - Librarian Contact & Details' }
@@ -5923,6 +5947,17 @@ document.addEventListener('click', function(e) {
         'Motion Graphics & Clean Cuts',
         'Edited on Premiere Pro'
       ]
+    },
+    {
+      src: 'videos/Dream%20Next.mp4',
+      raw: '',
+      premiere: '',
+      aspect: 'auto',
+      credits: [
+        'Rhythm Cuts & Pacing',
+        'Transitions & Text',
+        'Edited on Premiere Pro'
+      ]
     }
   ];
 
@@ -5949,9 +5984,17 @@ document.addEventListener('click', function(e) {
     videoEl.load();
 
     // Toggle 1080x1080 1:1 square display mode
-    var isSquare = (videoList[idx].aspect === '1/1');
-    if (wrapEl) wrapEl.classList.toggle('is-square', isSquare);
-    if (playerContainer) playerContainer.classList.toggle('is-square', isSquare);
+    var asp = videoList[idx].aspect;
+    var isSquare = (asp === '1/1');
+    var isLandscape = (asp === '16/9');
+    if (wrapEl) {
+      wrapEl.classList.toggle('is-square', isSquare);
+      wrapEl.classList.toggle('is-landscape', isLandscape);
+    }
+    if (playerContainer) {
+      playerContainer.classList.toggle('is-square', isSquare);
+      playerContainer.classList.toggle('is-landscape', isLandscape);
+    }
 
     // Dynamic Creation Details box
     if (metaBox) {
@@ -6004,9 +6047,14 @@ document.addEventListener('click', function(e) {
     }
 
     if (prLink) {
-      prLink.href = videoList[idx].premiere;
-      prLink.classList.remove('secondary');
-      prLink.classList.add('primary');
+      if (videoList[idx].premiere) {
+        prLink.style.display = 'flex';
+        prLink.href = videoList[idx].premiere;
+        prLink.classList.remove('secondary');
+        prLink.classList.add('primary');
+      } else {
+        prLink.style.display = 'none';
+      }
     }
 
     // Update active highlight on 1, 2, 3, 4 buttons
