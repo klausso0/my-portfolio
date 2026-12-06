@@ -5753,22 +5753,6 @@ document.addEventListener('click', function(e) {
   var currentGallery = [];
   var currentIndex = 0;
 
-  videoEl.addEventListener('loadedmetadata', function() {
-    var item = videoList[currentIndex];
-    if (!item || item.aspect !== 'auto' || !videoEl.videoWidth || !videoEl.videoHeight) return;
-    var r = videoEl.videoWidth / videoEl.videoHeight;
-    var sq = (r >= 0.85 && r <= 1.2);
-    var ls = (r > 1.2);
-    if (wrapEl) {
-      wrapEl.classList.toggle('is-square', sq);
-      wrapEl.classList.toggle('is-landscape', ls);
-    }
-    if (playerContainer) {
-      playerContainer.classList.toggle('is-square', sq);
-      playerContainer.classList.toggle('is-landscape', ls);
-    }
-  });
-
   var printGalleryItems = [
     { src: 'images/clever-hoot-card-front.jpg', alt: 'Clever Hoot Business Card Front - Brand & Mascot Cover' },
     { src: 'images/clever-hoot-card-back.jpg', alt: 'Clever Hoot Business Card Reverse - Librarian Contact & Details' }
@@ -5974,6 +5958,22 @@ document.addEventListener('click', function(e) {
   if (!videoEl || !numContainer) return;
 
   var currentIndex = 0;
+
+  videoEl.addEventListener('loadedmetadata', function() {
+    var item = videoList[currentIndex];
+    if (!item || item.aspect !== 'auto' || !videoEl.videoWidth || !videoEl.videoHeight) return;
+    var r = videoEl.videoWidth / videoEl.videoHeight;
+    var sq = (r >= 0.85 && r <= 1.2);
+    var ls = (r > 1.2);
+    if (wrapEl) {
+      wrapEl.classList.toggle('is-square', sq);
+      wrapEl.classList.toggle('is-landscape', ls);
+    }
+    if (playerContainer) {
+      playerContainer.classList.toggle('is-square', sq);
+      playerContainer.classList.toggle('is-landscape', ls);
+    }
+  });
 
   function loadVideo(idx) {
     if (idx < 0 || idx >= videoList.length) return;
