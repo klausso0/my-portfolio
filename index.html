@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Neeraj Bhatta | Graphic Designer &amp; Video Editor</title>
-<meta name="description" content="Portfolio of Neeraj Bhatta: Brand identity, character mascot design, high-impact social media campaigns, Premiere Pro video editing, and the SmartCV Builders case study.">
+<meta name="description" content="Portfolio of Neeraj Bhatta: Brand identity, character mascot design, high-impact social media campaigns, Premiere Pro video editing, and thumbnail design.">
 <meta name="author" content="Neeraj Bhatta">
-<meta name="keywords" content="Neeraj Bhatta, Graphic Designer, Video Editor, Logo Design, Brand Identity, Mascot Design, SmartCV Builders, Premiere Pro, Figma, Photoshop, Illustrator">
+<meta name="keywords" content="Neeraj Bhatta, Graphic Designer, Video Editor, Logo Design, Brand Identity, Mascot Design, Premiere Pro, Figma, Photoshop, Illustrator">
 
 <!-- Open Graph & Social Cards for AI and Social Crawlers -->
 <meta property="og:title" content="Neeraj Bhatta — Graphic Designer &amp; Video Editor">
-<meta property="og:description" content="Portfolio of Neeraj Bhatta: Brand identity, mascot design, high-engagement social media campaigns, Premiere Pro video editing, and SmartCV Builders case study.">
+<meta property="og:description" content="Portfolio of Neeraj Bhatta: Brand identity, mascot design, high-engagement social media campaigns, Premiere Pro video editing, and thumbnail design.">
 <meta property="og:type" content="profile">
 <meta property="og:image" content="images/hero-portrait-wrapped.png">
 
@@ -47,18 +47,6 @@
       ],
       "creator": [
         {
-          "@type": "SoftwareApplication",
-          "name": "SmartCV Builders",
-          "applicationCategory": "ProductivityApplication",
-          "operatingSystem": "Web",
-          "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD"
-          },
-          "description": "A 100% free, private online resume builder with 44+ ATS-friendly templates, zero mandatory signups, client-side data privacy, live preview, and instant clean PDF exports."
-        },
-        {
           "@type": "CreativeWork",
           "name": "Clever Hoot Library Brand Identity",
           "genre": "Logo & Mascot Design",
@@ -88,7 +76,6 @@
 <link rel="preload" as="image" href="images/kraymer-earrings.jpg" fetchpriority="high">
 <link rel="preload" as="image" href="images/sadiksha-brand-stationery.jpg" fetchpriority="high">
 <link rel="preload" as="image" href="images/campaign-swaadmandu.jpg" fetchpriority="high">
-<link rel="preload" as="image" href="images/smartcv-homepage.jpg?v=2" fetchpriority="high">
 <link rel="prefetch" as="image" href="images/sadiksha-digital-platform.jpg">
 <link rel="prefetch" as="image" href="images/sadiksha-campaign-frames-cropped.png">
 <!-- Preload poster images so carousel switches instantly without lag -->
@@ -99,15 +86,13 @@
 <link rel="prefetch" as="image" href="images/poster-how-i-act.jpg?v=2">
 <link rel="prefetch" as="image" href="images/poster-dashain-festival.jpg">
 <!-- Prefetch inactive videos in background so switching is much faster -->
-<link rel="prefetch" as="video" href="videos/video-edit.mp4?v=5">
-<link rel="prefetch" as="video" href="videos/video-edit-3.mp4?v=2">
 <script>
 // Prevent auto-scroll restoration on reload
 if ('scrollRestoration' in history) {
   history.scrollRestoration = 'manual';
 }
 // Strip section hash if present so browser reload never auto-jumps to sections like #contact
-if (window.location.hash && !window.location.hash.match(/^#(smartcv-builders|kraymer-art|sadiksha-overseas|client-campaigns)$/)) {
+if (window.location.hash && !window.location.hash.match(/^#(kraymer-art|sadiksha-overseas|client-campaigns)$/)) {
   history.replaceState(null, '', window.location.pathname + window.location.search);
 }
 window.scrollTo(0, 0);
@@ -4747,16 +4732,17 @@ body.dark .brand-slot-file {
         <div class="video-carousel-wrap">
           <div class="video-player-container">
             <video id="portfolio-video" controls playsinline preload="metadata">
-              <source src="videos/video-edit.mp4?v=5" type="video/mp4">
+              <source src="videos/Sv%20holidays%20thailand%20trip.mp4" type="video/mp4">
               Your browser does not support the video tag.
             </video>
           </div>
           <div class="video-carousel-nav">
             <button class="video-nav-btn" id="video-prev" aria-label="Previous video">‹</button>
             <div class="video-nav-numbers" id="video-nav-numbers">
-              <button class="video-num-btn active" data-index="0" title="Watch Edit #1">1</button>
-              <button class="video-num-btn" data-index="1" title="Watch Edit #2">2</button>
-              <button class="video-num-btn" data-index="2" title="Watch Edit #3 (Dream Next)">3</button>
+              <button class="video-num-btn active" data-index="0" title="Watch Edit #1 (SV Holidays Thailand Trip)">1</button>
+              <button class="video-num-btn" data-index="1" title="Watch Edit #2 (Pinnacle Nepal)">2</button>
+              <button class="video-num-btn" data-index="2" title="Watch Edit #3 (SV Holidays)">3</button>
+              <button class="video-num-btn" data-index="3" title="Watch Edit #4 (Dream Next)">4</button>
             </div>
             <button class="video-nav-btn" id="video-next" aria-label="Next video">›</button>
           </div>
@@ -4784,85 +4770,6 @@ body.dark .brand-slot-file {
           </a>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- Product Case Study Section -->
-  <section id="work">
-    <div class="wrap">
-      <span class="section-tag reveal">Featured Product</span>
-      <h2 class="sec reveal"><span class="editorial-italic">Product</span> Case Study</h2>
-      <p class="sec-sub reveal">I love figuring out what people actually need before I build anything. SmartCV Builders started with one question: why are good resume tools locked behind paywalls and logins?</p>
-      
-      <a class="case-study-hero-card reveal" href="#smartcv-builders" aria-label="Open SmartCV Builders Case Study">
-        <div class="case-study-grid">
-          <!-- Left Column: Story, Metrics & CTAs -->
-          <div class="case-study-info">
-            <div class="case-study-badges">
-              <span class="case-badge-pill case-badge-live">
-                <span class="live-dot"></span> Live SaaS
-              </span>
-            </div>
-
-            <h3 class="case-study-title">SmartCV <em>Builders</em></h3>
-            <p class="case-study-desc">I noticed people struggling with paywalled templates and forced signups, so I built a free alternative. No logins, no stored data, live preview, and clean PDF exports. It’s live, it’s growing, and I’m still improving it based on what users search for.</p>
-
-            <div class="case-metrics-row">
-              <div class="case-metric-box">
-                <span class="case-metric-val">44+</span>
-                <span class="case-metric-lbl">Dynamic Templates</span>
-              </div>
-              <div class="case-metric-box">
-                <span class="case-metric-val">17K+</span>
-                <span class="case-metric-lbl">Search Impressions (and growing)</span>
-              </div>
-              <div class="case-metric-box">
-                <span class="case-metric-val">100%</span>
-                <span class="case-metric-lbl">Free · Zero Logins</span>
-              </div>
-            </div>
-
-            <div class="case-tags-wrap">
-              <span class="case-tag-item">User Research</span>
-              <span class="case-tag-item">Product Design</span>
-              <span class="case-tag-item">UI/UX Architecture</span>
-              <span class="case-tag-item">Frontend Development</span>
-              <span class="case-tag-item">SEO Growth</span>
-            </div>
-
-            <div class="case-action-row">
-              <div class="case-primary-btn">
-                <span>Explore Full Case Study</span>
-                <span class="btn-arrow">→</span>
-              </div>
-              <span class="case-secondary-link">smartcvbuilders.com ↗</span>
-            </div>
-          </div>
-
-          <!-- Right Column: Realistic Browser Mockup -->
-          <div class="case-mockup-wrapper">
-            <div class="browser-window-frame">
-              <div class="browser-window-bar">
-                <div class="browser-window-dots">
-                  <span class="browser-dot red"></span>
-                  <span class="browser-dot yellow"></span>
-                  <span class="browser-dot green"></span>
-                </div>
-                <div class="browser-url-pill">
-                  <svg viewBox="0 0 24 24"><path d="M12 1a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V11a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5zm-3 5a3 3 0 0 1 6 0v3H9V6zm3 8a2 2 0 0 1 2 2 2 2 0 0 1-1 1.73V19a1 1 0 1 1-2 0v-1.27A2 2 0 0 1 12 14z"/></svg>
-                  <span>smartcvbuilders.com</span>
-                </div>
-              </div>
-              <div class="browser-screen-view">
-                <img src="images/smartcv-homepage.jpg?v=2" alt="SmartCV Builders live web app interface: Build your CV faster, better &amp; free" loading="lazy">
-                <div class="browser-screen-badge">
-                  <span>ATS-Optimized</span> · 3 Free Tools
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </a>
     </div>
   </section>
 
@@ -4924,17 +4831,6 @@ body.dark .brand-slot-file {
             <div class="channel-value">+977 9765440265</div>
           </a>
 
-          <!-- Card 3: Live Product -->
-          <a class="contact-channel-card card-web" href="https://smartcvbuilders.com" target="_blank" rel="noopener">
-            <div class="channel-card-top">
-              <div class="channel-icon-pill">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-              </div>
-              <span class="channel-tag">Live Startup</span>
-            </div>
-            <div class="channel-value">smartcvbuilders.com</div>
-          </a>
-
           <!-- Card 4: Resume Download -->
           <a class="contact-channel-card card-cv" href="resume.pdf?v=5" download="Neeraj_Bhatta_Resume.pdf">
             <div class="channel-card-top">
@@ -4993,534 +4889,6 @@ body.dark .brand-slot-file {
       <figure><img src="images/campaign-cold-coffee.jpg" alt="Premium Cold Coffee social campaign: Order now" loading="lazy" decoding="async"><figcaption>Cold Coffee: Product Promotion Campaign.</figcaption></figure>
       <figure><img src="images/campaign-swaadmandu.jpg" alt="Swaadmandu New Year special offer: mega party combo for Rs. 2999" loading="lazy" decoding="async"><figcaption>Swaadmandu: New Year Party Combo Offer.</figcaption></figure>
       <figure><img src="images/campaign-taxmate.jpg" alt="TaxMate post: looking for hassle-free tax, get free tax advice" loading="lazy" decoding="async"><figcaption>TaxMate: Tax Advisory Social Campaign.</figcaption></figure>
-    </div>
-  </div>
-</article>
-
-<article class="project" id="smartcv-builders" data-t="SmartCV Builders" hidden>
-  <div class="wrap">
-    <a class="btn-close-gallery" href="#work">← Close gallery</a>
-    
-    <div class="smartcv-header-banner">
-      <img src="images/smartcv-logo-clean.png" alt="SmartCV Builders logo" loading="lazy">
-    </div>
-
-    <h1>SmartCV Builders</h1>
-    <h2 class="project-subtitle">Engineering &amp; Designing a 100% Free, Privacy-First Career Document Suite</h2>
-
-    <div class="project-meta-list">
-      <p><strong>Project:</strong> SmartCV Builders (<a href="https://smartcvbuilders.com" target="_blank" rel="noopener" style="color:#6186C8;text-decoration:underline;">smartcvbuilders.com</a>)</p>
-      <p><strong>Role:</strong> Solo Founder, Product Designer &amp; AI-Augmented Engineer</p>
-      <p><strong>Execution:</strong> 100% designed, conceptualized, and prompt-engineered by me, leveraging AI-assisted coding to build and deploy a production SaaS from scratch.</p>
-      <p><strong>Mission:</strong> Eliminate predatory paywalls in the resume industry with a zero-signup, local-first ecosystem.</p>
-    </div>
-
-    <!-- Tech Stack Pill Matrix -->
-    <div class="case-study-hero-meta">
-      <span class="tech-pill"><span class="tech-pill-dot"></span> Next.js 16 (App Router + Turbopack)</span>
-      <span class="tech-pill"><span class="tech-pill-dot"></span> TypeScript &amp; ES Modules</span>
-      <span class="tech-pill"><span class="tech-pill-dot"></span> AI-Assisted Engineering</span>
-      <span class="tech-pill"><span class="tech-pill-dot"></span> Tailwind CSS v4</span>
-      <span class="tech-pill"><span class="tech-pill-dot"></span> Radix UI Primitives (WCAG)</span>
-      <span class="tech-pill"><span class="tech-pill-dot"></span> Framer Motion / Motion 12</span>
-      <span class="tech-pill"><span class="tech-pill-dot"></span> React Hook Form</span>
-      <span class="tech-pill"><span class="tech-pill-dot"></span> html2pdf.js &amp; FileSaver.js</span>
-      <span class="tech-pill"><span class="tech-pill-dot"></span> Vercel Edge Network</span>
-    </div>
-
-    <!-- Key Stats Strip: Strongest facts upfront -->
-    <div class="case-stats-strip">
-      <div class="case-stat-item">
-        <span class="case-stat-num">1</span>
-        <span class="case-stat-label">Designer &amp; Builder</span>
-      </div>
-      <div class="case-stat-item">
-        <span class="case-stat-num">$15/yr</span>
-        <span class="case-stat-label">Hosting Cost</span>
-      </div>
-      <div class="case-stat-item">
-        <span class="case-stat-num">44+</span>
-        <span class="case-stat-label">Dynamic Templates</span>
-      </div>
-      <div class="case-stat-item">
-        <span class="case-stat-num">AI-Built</span>
-        <span class="case-stat-label">Assisted Development</span>
-      </div>
-      <div class="case-stat-item">
-        <span class="case-stat-num">0 Logins</span>
-        <span class="case-stat-label">100% Local-First GDPR</span>
-      </div>
-    </div>
-
-    <figure><img src="images/smartcv-homepage.jpg?v=2" alt="SmartCV Builders live web app interface: Build your CV faster, better &amp; free" loading="lazy" decoding="async"></figure>
-
-    <!-- SECTION 01: EXECUTIVE SUMMARY & PROBLEM STATEMENT -->
-    <span class="case-section-tag">01 / Executive Summary &amp; Problem Statement</span>
-    <h2>Tackling Predatory Paywalls with Local-First Engineering</h2>
-    <p>The online resume-builder market is dominated by deceptive, high-friction paywalls (e.g., Zety, Resume.io, Novoresume). Most platforms lure job seekers into spending 45+ minutes crafting their career history, only to demand an expensive monthly recurring subscription ($19–$35/month) or hold their PDF download hostage behind an export watermark at the very last step.</p>
-
-    <div class="case-callout">
-      <div class="case-callout-title">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6186C8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-        The SmartCV Solution: Zero Paywalls, Zero Logins
-      </div>
-      <div class="case-callout-text">
-        SmartCV Builders was engineered as a 100% free, local-first alternative:
-        <ul style="margin-top:8px;padding-left:18px;line-height:1.55;">
-          <li><strong>Zero Signup / Zero Login:</strong> Users can open the editor, type their info, and download instantly without an email barrier.</li>
-          <li><strong>100% Private (Local-First):</strong> User data is stored strictly in the client browser's <code>localStorage</code>, eliminating privacy concerns, compliance audits, and database maintenance liabilities.</li>
-          <li><strong>Cross-Product Career Ecosystem:</strong> CV Maker, Cover Letter Builder, and Printable Business Card Generator with dynamic live QR codes.</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- SECTION 02: TECHNOLOGY STACK & ARCHITECTURE -->
-    <span class="case-section-tag">02 / Technology Stack &amp; Architecture</span>
-    <h2>Next.js 16 App Router &amp; Headless Accessible Primitives</h2>
-    <p>SmartCV was architected for instantaneous compilation, minimal bundle footprints, and maximum accessibility across all viewports:</p>
-    
-    <div class="arch-pipeline">
-      <div class="arch-card">
-        <span class="arch-step-num">Architecture 01</span>
-        <div class="arch-card-title">Next.js 16 &amp; Turbopack</div>
-        <p class="arch-card-desc">Hybrid rendering with Static Site Generation (SSG via <code>generateStaticParams</code>) paired with dynamic Client Components for real-time form editing.</p>
-      </div>
-      <div class="arch-card">
-        <span class="arch-step-num">Architecture 02</span>
-        <div class="arch-card-title">Tailwind CSS v4 &amp; Radix</div>
-        <p class="arch-card-desc">Headless <code>@radix-ui</code> accessible primitives (Dialogs, Tabs, Accordions, Popovers, Selects) styled with a dark cyberpunk/fintech design system (WCAG compliant).</p>
-      </div>
-      <div class="arch-card">
-        <span class="arch-step-num">Architecture 03</span>
-        <div class="arch-card-title">React Hook Form State</div>
-        <p class="arch-card-desc">Uncontrolled inputs with localized re-renders, debounced auto-save to <code>localStorage</code>, and zero typing lag across heavy DOM preview trees.</p>
-      </div>
-      <div class="arch-card">
-        <span class="arch-step-num">Architecture 04</span>
-        <div class="arch-card-title">QR Code Integration</div>
-        <p class="arch-card-desc">Embedded dynamic vCard and portfolio QR codes generated client-side via <code>qrcode.react</code> directly onto printed business cards and CV headers.</p>
-      </div>
-    </div>
-
-    <!-- macOS Code Window 1: Next.js 16 App Router & Hybrid Rendering -->
-    <div class="code-window">
-      <div class="code-window-bar">
-        <div class="code-window-dots">
-          <span class="code-dot red"></span>
-          <span class="code-dot yellow"></span>
-          <span class="code-dot green"></span>
-        </div>
-        <span class="code-filename">src/app/cv-maker/page.tsx (Next.js 16 App Router)</span>
-        <span class="code-badge">TypeScript / React 18</span>
-      </div>
-      <pre class="code-body"><code><span class="c-cm">// Next.js 16 App Router: Static Shell with Client Interactivity</span>
-<span class="c-kw">import</span> { Metadata } <span class="c-kw">from</span> <span class="c-str">'next'</span>;
-<span class="c-kw">import</span> { CVEditorWorkspace } <span class="c-kw">from</span> <span class="c-str">'@/components/editor/CVEditorWorkspace'</span>;
-
-<span class="c-kw">export const</span> <span class="c-prop">metadata</span>: Metadata = {
-  <span class="c-prop">title</span>: <span class="c-str">'Free ATS Resume Builder | Zero Login Required'</span>,
-  <span class="c-prop">description</span>: <span class="c-str">'Build professional, ATS-optimized CVs with real-time preview and instant PDF download.'</span>,
-  <span class="c-prop">alternates</span>: { <span class="c-prop">canonical</span>: <span class="c-str">'https://smartcvbuilders.com/cv-maker'</span> },
-  <span class="c-prop">openGraph</span>: {
-    <span class="c-prop">title</span>: <span class="c-str">'SmartCV Builders · Free ATS CV Maker'</span>,
-    <span class="c-prop">siteName</span>: <span class="c-str">'SmartCV Builders'</span>,
-    <span class="c-prop">images</span>: [{ <span class="c-prop">url</span>: <span class="c-str">'/og/cv-maker.png'</span>, <span class="c-prop">width</span>: <span class="c-num">1200</span>, <span class="c-prop">height</span>: <span class="c-num">630</span> }]
-  }
-};
-
-<span class="c-kw">export default function</span> <span class="c-fn">CVMakerPage</span>() {
-  <span class="c-kw">return</span> (
-    <span class="c-str">&lt;main className="min-h-screen bg-[#05001A] text-slate-100 flex flex-col"&gt;</span>
-      <span class="c-cm">{/* Client Component with React Hook Form &amp; Radix UI Tabs */}</span>
-      <span class="c-str">&lt;CVEditorWorkspace defaultTemplate="executive-ats" /&gt;</span>
-    <span class="c-str">&lt;/main&gt;</span>
-  );
-}</code></pre>
-    </div>
-
-    <!-- SECTION 03: CLIENT-SIDE EXPORT & MOBILE FALLBACK PIPELINE -->
-    <span class="case-section-tag">03 / Engineering Deep Dive · Document Pipeline</span>
-    <h2>Client-Side DOM-to-PDF &amp; Platform Support Architecture</h2>
-    <p>Generating print-ready PDFs entirely client-side presented unique browser constraints. To maintain 100% privacy without transmitting user resumes to an external server, I engineered a high-resolution DOM-to-PDF compilation pipeline using <code>html2pdf.js</code>, <code>jsPDF</code>, and <code>html2canvas</code>.</p>
-
-    <figure><img src="images/smartcv-templates-arc.jpg" alt="SmartCV Builders: Packed with templates to choose from - ATS-tested layouts" loading="lazy" decoding="async"></figure>
-    
-    <div class="template-grid">
-      <figure><img src="images/smartcv-builder-coral.jpg" alt="CV builder with modern coral header template" loading="lazy" decoding="async"><figcaption>Modern Coral Layout</figcaption></figure>
-      <figure><img src="images/smartcv-builder-classic.jpg" alt="CV builder with classic ATS layout" loading="lazy" decoding="async"><figcaption>Executive Classic</figcaption></figure>
-      <figure><img src="images/smartcv-builder-pink.jpg" alt="CV builder with creative pink header template" loading="lazy" decoding="async"><figcaption>Creative Bold</figcaption></figure>
-      <figure><img src="images/smartcv-builder-blue.jpg" alt="CV builder with technical blue header template" loading="lazy" decoding="async"><figcaption>Technical Sidebar</figcaption></figure>
-    </div>
-
-    <!-- Platform Compatibility Callout: iOS Limitation & Android Support -->
-    <div class="case-callout">
-      <div class="case-callout-title">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6186C8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-        Platform Compatibility &amp; The iOS Sandbox Constraint
-      </div>
-      <div class="case-callout-text">
-        <strong>Desktop &amp; Android:</strong> Full client-side vector PDF generation and instant direct file saving are fully operational via <code>html2pdf.js</code> and <code>FileSaver.js</code>.<br>
-        <strong>iOS Safari Limitation:</strong> The live site currently does not support direct PDF export on iOS. Apple’s mobile WebKit sandboxing restricts blob anchor downloads and enforces strict memory ceilings on canvas rasterization. While iOS users can build, preview, and save resume drafts locally, direct PDF rendering on iOS is scheduled for v2 via a dedicated serverless Chromium rendering worker (Puppeteer).
-      </div>
-    </div>
-
-    <!-- Mobile View Showcase -->
-    <div class="g2 pair">
-      <figure>
-        <img src="images/smartcv-mobile-home.jpg" alt="SmartCV Builders mobile interface on a smartphone" loading="lazy" decoding="async">
-        <figcaption>Mobile Web App UI</figcaption>
-      </figure>
-      <figure>
-        <img src="images/smartcv-mobile-guides.jpg" alt="SmartCV Builders career guides mobile view" loading="lazy" decoding="async">
-        <figcaption>Mobile Guides &amp; Resources</figcaption>
-      </figure>
-    </div>
-
-    <p>For supported desktop and Android platforms, the off-screen cloning pipeline isolates the active resume, applies strict physical A4 dimensions (210mm × 297mm), and executes vector PDF compilation:</p>
-
-    <!-- macOS Code Window 2: Mobile PDF Export & FileSaver Fallback -->
-    <div class="code-window">
-      <div class="code-window-bar">
-        <div class="code-window-dots">
-          <span class="code-dot red"></span>
-          <span class="code-dot yellow"></span>
-          <span class="code-dot green"></span>
-        </div>
-        <span class="code-filename">src/lib/export/pdf-pipeline.ts</span>
-        <span class="code-badge">TypeScript</span>
-      </div>
-      <pre class="code-body"><code><span class="c-cm">// Client-Side Document Generation with iOS Safari Blob Fallback</span>
-<span class="c-kw">import</span> { saveAs } <span class="c-kw">from</span> <span class="c-str">'file-saver'</span>;
-
-<span class="c-kw">export interface</span> <span class="c-prop">ExportConfig</span> {
-  <span class="c-prop">elementId</span>: <span class="c-kw">string</span>;
-  <span class="c-prop">fileName</span>: <span class="c-kw">string</span>;
-}
-
-<span class="c-kw">export async function</span> <span class="c-fn">exportToVectorPDF</span>({ elementId, fileName }: ExportConfig): <span class="c-kw">Promise</span>&lt;<span class="c-kw">void</span>&gt; {
-  <span class="c-kw">const</span> source = document.<span class="c-fn">getElementById</span>(elementId);
-  <span class="c-kw">if</span> (!source) <span class="c-kw">throw new</span> <span class="c-fn">Error</span>(<span class="c-str">`Target #${elementId} not found`</span>);
-
-  <span class="c-cm">// 1. Off-screen clone enforcing exact A4 geometry (210mm x 297mm)</span>
-  <span class="c-kw">const</span> clone = source.<span class="c-fn">cloneNode</span>(<span class="c-kw">true</span>) <span class="c-kw">as</span> HTMLElement;
-  clone.classList.<span class="c-fn">add</span>(<span class="c-str">'print-canvas-enforce-a4'</span>);
-  document.body.<span class="c-fn">appendChild</span>(clone);
-
-  <span class="c-cm">// 2. Dynamic import to keep initial bundle size lean</span>
-  <span class="c-kw">const</span> html2pdf = (<span class="c-kw">await import</span>(<span class="c-str">'html2pdf.js'</span>)).default;
-
-  <span class="c-kw">const</span> opt = {
-    <span class="c-prop">margin</span>:       <span class="c-num">0</span>,
-    <span class="c-prop">filename</span>:     fileName,
-    <span class="c-prop">image</span>:        { <span class="c-prop">type</span>: <span class="c-str">'jpeg'</span>, <span class="c-prop">quality</span>: <span class="c-num">0.98</span> },
-    <span class="c-prop">html2canvas</span>:  { <span class="c-prop">scale</span>: <span class="c-num">3</span>, <span class="c-prop">useCORS</span>: <span class="c-kw">true</span>, <span class="c-prop">letterRendering</span>: <span class="c-kw">true</span> },
-    <span class="c-prop">jsPDF</span>:        { <span class="c-prop">unit</span>: <span class="c-str">'mm'</span>, <span class="c-prop">format</span>: <span class="c-str">'a4'</span>, <span class="c-prop">orientation</span>: <span class="c-str">'portrait'</span> }
-  };
-
-  <span class="c-kw">try</span> {
-    <span class="c-cm">// Generate PDF as Blob to handle iOS Safari / Chrome Android quirks</span>
-    <span class="c-kw">const</span> pdfBlob = <span class="c-kw">await</span> <span class="c-fn">html2pdf</span>().<span class="c-fn">set</span>(opt).<span class="c-fn">from</span>(clone).<span class="c-fn">outputPdf</span>(<span class="c-str">'blob'</span>);
-    <span class="c-fn">saveAs</span>(pdfBlob, fileName);
-  } <span class="c-kw">finally</span> {
-    document.body.<span class="c-fn">removeChild</span>(clone);
-  }
-}</code></pre>
-    </div>
-
-    <!-- SECTION 04: SEO STRATEGY & ORGANIC GROWTH -->
-    <span class="case-section-tag">04 / SEO Engineering &amp; Organic Growth</span>
-    <h2>From 4–5 Daily Impressions to 17K+ Total Impressions</h2>
-    <p>When SmartCV Builders first launched, it received almost zero organic discovery—averaging only <strong>4 to 5 impressions per day</strong> on Google. Rather than giving up or relying on paid traffic, I spent time studying web SEO strategy from first principles: I restructured the site's page titles, wrote clear, click-optimized meta descriptions, and ensured high-intent resume keywords were naturally integrated across every single template and page.</p>
-
-    <p>Within months of executing this SEO strategy, organic visibility scaled exponentially: the site has surged to over <strong>17K total search impressions</strong> on Google Search Console—adding over 4,000 organic impressions in just 3 days and peaking above 1,000+ daily impressions—entirely organic, zero ad spend.</p>
-
-    <div class="g2">
-      <figure>
-        <img src="images/smartcv-search-console-6months.png?v=2" alt="Google Search Console 6-month performance chart showing 17K total search impressions and exponential organic growth curve" loading="lazy" decoding="async">
-        <figcaption><strong>6-Month Macro Growth:</strong> 17K total organic search impressions with steep compounding breakout.</figcaption>
-      </figure>
-      <figure>
-        <img src="images/smartcv-search-console-today.png?v=1" alt="Google Search Console 24-hour performance chart showing 482 impressions in a single day" loading="lazy" decoding="async">
-        <figcaption><strong>Single-Day Velocity (Today):</strong> 482 impressions in 24 hours, maintaining steady 400+/day organic discovery.</figcaption>
-      </figure>
-    </div>
-
-    <!-- SEO Sub-Section A: Topic Cluster Model -->
-    <h3 style="font-family:'DM Sans',sans-serif;font-weight:700;font-size:1.15rem;color:#1c2e3d;margin:28px 0 10px;">A. Information Architecture: Topic Cluster (Hub &amp; Spoke) Model</h3>
-    <p>To compete against entrenched high-authority giants like Canva, Zety, and Novoresume with zero advertising budget, I designed a specialized programmatic and semantic SEO framework:</p>
-
-    <div class="seo-cluster-grid">
-      <div class="seo-cluster-card">
-        <span class="seo-cluster-badge">Pillar 01 · Money Page</span>
-        <div class="seo-cluster-title">/cv-maker</div>
-        <p class="seo-cluster-desc">Primary conversion pillar targeting high-volume keywords: <em>"free cv maker"</em>, <em>"ats cv builder"</em>, <em>"no login resume maker"</em>.</p>
-      </div>
-      <div class="seo-cluster-card">
-        <span class="seo-cluster-badge">Pillar 02 · Ecosystem</span>
-        <div class="seo-cluster-title">/cover-letter-builder</div>
-        <p class="seo-cluster-desc">Complementary tool targeting <em>"free cover letter generator"</em> and <em>"matching cv cover letter template"</em>.</p>
-      </div>
-      <div class="seo-cluster-card">
-        <span class="seo-cluster-badge">Pillar 03 · Print Suite</span>
-        <div class="seo-cluster-title">/business-card-builder</div>
-        <p class="seo-cluster-desc">Live QR-code card generator targeting <em>"printable business card maker"</em> and <em>"vcard qr generator"</em>.</p>
-      </div>
-      <div class="seo-cluster-card">
-        <span class="seo-cluster-badge">Cluster Spokes · Dynamic Registry</span>
-        <div class="seo-cluster-title">src/app/[slug_name]</div>
-        <p class="seo-cluster-desc">30+ deep-dive career guides (1,200–2,000 words each) for Nurses, Teachers, Software Devs, Security Guards, Gulf Jobs, and Japan Relocation.</p>
-      </div>
-    </div>
-
-    <!-- SEO Sub-Section B: Google E-E-A-T Optimization -->
-    <h3 style="font-family:'DM Sans',sans-serif;font-weight:700;font-size:1.15rem;color:#1c2e3d;margin:28px 0 10px;">B. Google E-E-A-T Optimization (Experience, Expertise, Authoritativeness, Trust)</h3>
-    <ul style="margin-bottom: 22px; padding-left: 20px; color: var(--fg); font-size: 0.95rem; line-height: 1.65;">
-      <li><strong>Author Bylines &amp; Attribution:</strong> Every career guide and article features clear author tagging (<em>Neeraj Bhatta</em>) linked to verified social profiles and editor credentials.</li>
-      <li><strong>Indexed Compliance Pages:</strong> Clean, indexed legal framework establishing high domain trust: <code>/terms-of-service</code>, <code>/privacy-policy</code>, <code>/cookie-policy</code>, and <code>/editorial-policy</code>.</li>
-      <li><strong>Monetization &amp; Ownership Verification:</strong> Validated <code>ads.txt</code> routing and verified domain ownership recognized by search engines.</li>
-    </ul>
-
-    <!-- SEO Sub-Section C: Technical SEO Implementations -->
-    <h3 style="font-family:'DM Sans',sans-serif;font-weight:700;font-size:1.15rem;color:#1c2e3d;margin:28px 0 10px;">C. Technical SEO Implementations</h3>
-    <ul style="margin-bottom: 22px; padding-left: 20px; color: var(--fg); font-size: 0.95rem; line-height: 1.65;">
-      <li><strong>Programmatic generateMetadata:</strong> Custom metadata handler generating unique, click-optimized title tags, descriptions, canonical URLs, and OpenGraph/Twitter Cards dynamically.</li>
-      <li><strong>Multi-Sitemap Hierarchy:</strong> Modular XML sitemaps split by content type (<code>sitemap-core.xml</code>, <code>sitemap-guides.xml</code>, <code>sitemap-blog.xml</code>, <code>sitemap-legal.xml</code>, <code>sitemap-images.xml</code>) aggregated under a master <code>sitemap.xml</code> index.</li>
-      <li><strong>Instant IndexNow Notifications:</strong> Automated TypeScript build script (<code>scripts/generate-sitemaps.ts</code>) pinging the IndexNow API on every deployment to notify Bing and partner search engines instantly without waiting for crawl passes.</li>
-      <li><strong>AI &amp; Crawler Transparency:</strong> Full implementation of <code>llms.txt</code> and crawler directives in <code>robots.txt</code> for LLM indexing and semantic AI retrieval.</li>
-      <li><strong>301 Redirect Consolidation:</strong> Comprehensive 301 permanent redirects configured in <code>vercel.json</code> to capture legacy URLs, consolidate PageRank, and prevent 404 crawl waste.</li>
-    </ul>
-
-    <!-- macOS Code Window 3: IndexNow Instant Engine Notification -->
-    <div class="code-window">
-      <div class="code-window-bar">
-        <div class="code-window-dots">
-          <span class="code-dot red"></span>
-          <span class="code-dot yellow"></span>
-          <span class="code-dot green"></span>
-        </div>
-        <span class="code-filename">scripts/notify-indexnow.ts</span>
-        <span class="code-badge">TypeScript / Node.js</span>
-      </div>
-      <pre class="code-body"><code><span class="c-cm">// Automated Search Engine Notification via IndexNow API</span>
-<span class="c-kw">async function</span> <span class="c-fn">pingIndexNow</span>(urlList: <span class="c-kw">string</span>[]) {
-  <span class="c-kw">const</span> endpoint = <span class="c-str">'https://api.indexnow.org/indexnow'</span>;
-  <span class="c-kw">const</span> payload = {
-    <span class="c-prop">host</span>: <span class="c-str">'smartcvbuilders.com'</span>,
-    <span class="c-prop">key</span>: process.env.<span class="c-prop">INDEXNOW_KEY</span>,
-    <span class="c-prop">keyLocation</span>: <span class="c-str">'https://smartcvbuilders.com/indexnow-key.txt'</span>,
-    <span class="c-prop">urlList</span>: urlList
-  };
-
-  <span class="c-kw">const</span> response = <span class="c-kw">await</span> <span class="c-fn">fetch</span>(endpoint, {
-    <span class="c-prop">method</span>: <span class="c-str">'POST'</span>,
-    <span class="c-prop">headers</span>: { <span class="c-str">'Content-Type'</span>: <span class="c-str">'application/json; charset=utf-8'</span> },
-    <span class="c-prop">body</span>: JSON.<span class="c-fn">stringify</span>(payload)
-  });
-
-  console.<span class="c-fn">log</span>(<span class="c-str">`IndexNow status: <span class="c-val">${response.status}</span> (<span class="c-val">${urlList.length}</span> URLs indexed)`</span>);
-}</code></pre>
-    </div>
-
-    <!-- SECTION 04b: PERFORMANCE & PAGE SPEED -->
-    <span class="case-section-tag">04b / Performance &amp; Page Speed</span>
-    <h2>Lighthouse Performance Scores</h2>
-    <p>SmartCV Builders was optimized for speed from day one. Static shells via Next.js App Router, code-split client components, and edge-cached assets keep load times fast across devices.</p>
-
-    <div class="perf-scores-row">
-      <div class="perf-score-card">
-        <div class="perf-ring desktop">
-          <span class="perf-num">90+</span>
-        </div>
-        <span class="perf-device">Desktop</span>
-        <span class="perf-detail">Performance, SEO &amp; Accessibility all 90+</span>
-      </div>
-      <div class="perf-score-card">
-        <div class="perf-ring mobile">
-          <span class="perf-num">75–85</span>
-        </div>
-        <span class="perf-device">Mobile</span>
-        <span class="perf-detail">Optimized for 3G+ with lazy loading &amp; code splitting</span>
-      </div>
-    </div>
-
-    <!-- SECTION 05: UI/UX DESIGN PHILOSOPHY -->
-    <span class="case-section-tag">05 / UI/UX Design Philosophy</span>
-    <h2>Cyberpunk Fintech Aesthetic &amp; Frictionless Onboarding</h2>
-    <p>SmartCV Builders combines the visual polish of modern fintech products with a dark cyberpunk interface designed to eliminate user friction:</p>
-    
-    <ul style="margin-bottom: 24px; padding-left: 20px; color: var(--fg); font-size: 0.95rem; line-height: 1.65;">
-      <li><strong>Frictionless Onboarding:</strong> Zero required fields. Users are greeted directly with an interactive resume template ready to edit—no credit card modals, no forced email entry.</li>
-      <li><strong>Instant Gratification:</strong> Side-by-side editing workspace with real-time updates—every keystroke instantly re-renders the document preview without UI stutter.</li>
-    </ul>
-
-    <!-- Core Website Color Palette Specification Table -->
-    <h3 style="font-family:'DM Sans',sans-serif;font-weight:700;font-size:1.15rem;color:#1c2e3d;margin:28px 0 12px;">Core Website Color Palette</h3>
-    
-    <div class="case-summary-card" style="margin-bottom:28px;">
-      <div class="case-summary-header">
-        <span>SmartCV Design System · Core Color Specification</span>
-        <span style="font-size:0.75rem;opacity:0.9;background:rgba(150,255,189,0.2);color:#96FFBD;padding:3px 10px;border-radius:999px;font-weight:600;">Aurora Mint Theme</span>
-      </div>
-      <table class="palette-table">
-        <thead>
-          <tr>
-            <th>Category</th>
-            <th>Color Name</th>
-            <th>HEX / Value</th>
-            <th>Role / Where It Is Used</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="cat-cell">Canvas</td>
-            <td class="name-cell"><span class="color-swatch-dot" style="background:#05001A;"></span>Midnight Void</td>
-            <td class="hex-cell"><code class="palette-code-chip">#05001A</code></td>
-            <td class="role-cell">Main page background across all sections</td>
-          </tr>
-          <tr>
-            <td class="cat-cell">Surface</td>
-            <td class="name-cell"><span class="color-swatch-dot" style="background:#0A0D22;"></span>Deep Card Obsidian</td>
-            <td class="hex-cell"><code class="palette-code-chip">#0A0D22</code></td>
-            <td class="role-cell">Template preview cards &amp; squircle containers</td>
-          </tr>
-          <tr>
-            <td class="cat-cell">Surface Glass</td>
-            <td class="name-cell"><span class="color-swatch-dot" style="background:rgba(255,255,255,0.03);border:1px solid #cbd5e1;"></span>Ultra-Thin White</td>
-            <td class="hex-cell"><code class="palette-code-chip">rgba(255, 255, 255, 0.03)</code></td>
-            <td class="role-cell">Recruiter insight cards &amp; FAQ card backgrounds</td>
-          </tr>
-          <tr>
-            <td class="cat-cell">Surface Hover</td>
-            <td class="name-cell"><span class="color-swatch-dot" style="background:rgba(255,255,255,0.05);border:1px solid #cbd5e1;"></span>Interactive Glass</td>
-            <td class="hex-cell"><code class="palette-code-chip">rgba(255, 255, 255, 0.05)</code></td>
-            <td class="role-cell">Card hover state</td>
-          </tr>
-          <tr>
-            <td class="cat-cell">Brand Primary</td>
-            <td class="name-cell"><span class="color-swatch-dot" style="background:#96FFBD;"></span>Aurora Mint</td>
-            <td class="hex-cell"><code class="palette-code-chip">#96FFBD</code></td>
-            <td class="role-cell">Primary CTA buttons (Build my CV), key badges, mint glows</td>
-          </tr>
-          <tr>
-            <td class="cat-cell">Brand Hover</td>
-            <td class="name-cell"><span class="color-swatch-dot" style="background:#7AFFAE;"></span>Electric Mint</td>
-            <td class="hex-cell"><code class="palette-code-chip" style="color:#7AFFAE;border-color:rgba(122,255,174,0.35);">#7AFFAE</code></td>
-            <td class="role-cell">Primary button hover state</td>
-          </tr>
-          <tr>
-            <td class="cat-cell">Primary Button Text</td>
-            <td class="name-cell"><span class="color-swatch-dot" style="background:#05001A;"></span>Dark Ink</td>
-            <td class="hex-cell"><code class="palette-code-chip">#05001A</code></td>
-            <td class="role-cell">Dark text inside the Mint Green buttons for high contrast</td>
-          </tr>
-          <tr>
-            <td class="cat-cell">Glass Button</td>
-            <td class="name-cell"><span class="color-swatch-dot" style="background:rgba(255,255,255,0.04);border:1px solid #cbd5e1;"></span>Frosted White</td>
-            <td class="hex-cell"><code class="palette-code-chip">rgba(255, 255, 255, 0.04)</code></td>
-            <td class="role-cell">Secondary button (FAQ) background</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <!-- Visual Swatches Grid -->
-    <div class="color-swatches">
-      <div class="swatch mint" style="background:#96FFBD;color:#05001A;">
-        <span class="swatch-label">Aurora Mint #96FFBD</span>
-        <span class="swatch-desc" style="color:#05001A;opacity:0.85;">Primary CTA &amp; Brand Accent</span>
-      </div>
-      <div class="swatch electric-mint" style="background:#7AFFAE;color:#05001A;">
-        <span class="swatch-label">Electric Mint #7AFFAE</span>
-        <span class="swatch-desc" style="color:#05001A;opacity:0.85;">Button Hover &amp; Mint Glow</span>
-      </div>
-      <div class="swatch midnight" style="background:#05001A;color:#e2e8f0;border:1px solid rgba(255,255,255,0.12);">
-        <span class="swatch-label">Midnight Void #05001A</span>
-        <span class="swatch-desc">Main Canvas &amp; Button Ink</span>
-      </div>
-      <div class="swatch obsidian" style="background:#0A0D22;color:#e2e8f0;border:1px solid rgba(255,255,255,0.12);">
-        <span class="swatch-label">Card Obsidian #0A0D22</span>
-        <span class="swatch-desc">Template Cards &amp; Squircles</span>
-      </div>
-    </div>
-
-    <!-- SECTION 06: KEY METRICS & CASE STUDY SUMMARY CARD -->
-    <span class="case-section-tag">06 / Executive Summary Card</span>
-    <h2>Key Metrics &amp; Technical Benchmark Card</h2>
-    <p>A consolidated overview of the technical, architectural, and business benchmarks achieved by SmartCV Builders:</p>
-
-    <!-- Executive Summary Dashboard Table Card -->
-    <div class="case-summary-card">
-      <div class="case-summary-header">
-        <span>SmartCV Builders · Technical Specification Summary</span>
-        <span style="font-size:0.75rem;opacity:0.85;background:rgba(97,134,200,0.3);padding:3px 10px;border-radius:999px;">Live Production</span>
-      </div>
-      <table class="case-summary-table">
-        <tbody>
-          <tr>
-            <td class="dim-label">Primary Framework</td>
-            <td class="dim-value"><strong>Next.js 16 App Router</strong> (Turbopack) + React 18 + TypeScript</td>
-          </tr>
-          <tr>
-            <td class="dim-label">Styling &amp; Components</td>
-            <td class="dim-value"><strong>Tailwind CSS v4</strong> + <strong>Radix UI Primitives</strong> (Accessible / WCAG Compliant)</td>
-          </tr>
-          <tr>
-            <td class="dim-label">State Management</td>
-            <td class="dim-value"><strong>React Hook Form</strong> + Local-First Browser <code>localStorage</code> Persistence</td>
-          </tr>
-          <tr>
-            <td class="dim-label">Document Compiler</td>
-            <td class="dim-value"><code>html2pdf.js</code> + <code>jsPDF</code> + <code>html2canvas</code> + <code>FileSaver.js</code></td>
-          </tr>
-          <tr>
-            <td class="dim-label">Hosting &amp; Infrastructure Cost</td>
-            <td class="dim-value"><strong>$15/year</strong> (Total annual hosting &amp; domain · $0 database maintenance)</td>
-          </tr>
-          <tr>
-            <td class="dim-label">Privacy Compliance</td>
-            <td class="dim-value"><strong>100% GDPR Compliant</strong> (Zero user PII collected, stored, or transmitted)</td>
-          </tr>
-          <tr>
-            <td class="dim-label">Platform PDF Support</td>
-            <td class="dim-value"><strong>Desktop &amp; Android (100% Client-Side)</strong> · iOS currently unsupported (Serverless rendering generator planned for v2)</td>
-          </tr>
-          <tr>
-            <td class="dim-label">Core Web Vitals</td>
-            <td class="dim-value"><strong>90+ Desktop · 75–85 Mobile</strong> on Google Lighthouse (Performance, SEO, Accessibility)</td>
-          </tr>
-          <tr>
-            <td class="dim-label">Organic Search Reach</td>
-            <td class="dim-value"><strong>17K+ Total Impressions · Exponential Growth</strong> (4–5/day at launch → 1,000+/day peak, 17K+ total impressions)</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <!-- SECTION 07: MISSION, GOALS & GROWTH ROADMAP -->
-    <span class="case-section-tag">07 / Mission &amp; Future Growth Roadmap</span>
-    <h2>The Mission &amp; Next Steps for SmartCV Builders</h2>
-
-    <div class="case-callout">
-      <div class="case-callout-title">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6186C8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        The Foundational Goal
-      </div>
-      <div class="case-callout-text">
-        My primary goal is to ensure SmartCV Builders remains a truly helpful, friction-free resource for job seekers, students, and first-time applicants who don’t want to be trapped behind forced paywalls or mandatory account signups just to download a clean, professional CV in PDF format.
-      </div>
-    </div>
-
-    <p><strong>Next Growth &amp; Scaling Priorities:</strong></p>
-    <ul style="margin-bottom: 24px; padding-left: 20px; color: var(--fg); font-size: 0.95rem; line-height: 1.65;">
-      <li><strong>Expanding SEO &amp; In-Depth Career Guides:</strong> Authoring more targeted niche guides and profession-specific templates to compound organic impressions and increase high-intent click-throughs.</li>
-      <li><strong>Building Online Presence &amp; Paid Acquisition:</strong> Establishing a stronger social media presence and experimenting with targeted paid ad campaigns to accelerate brand recognition and user growth.</li>
-      <li><strong>iOS Export Architecture (v2):</strong> Implementing a serverless rendering microservice (e.g. headless Chromium/Puppeteer) so iOS users can download high-res PDFs directly without WebKit sandbox restrictions.</li>
-    </ul>
-
-    <!-- Project Outro Links -->
-    <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:32px;padding-top:24px;border-top:1px solid var(--line);">
-      <a class="visit" href="https://smartcvbuilders.com" target="_blank" rel="noopener" style="margin-top:0;">Visit Live Application: smartcvbuilders.com ↗</a>
-      <a class="btn-close-gallery" href="#work" style="margin-bottom:0;">← Close gallery</a>
     </div>
   </div>
 </article>
@@ -5911,24 +5279,35 @@ document.addEventListener('click', function(e) {
 (function(){
   var videoList = [
     {
-      src: 'videos/video-edit.mp4?v=5',
-      raw: 'https://drive.google.com/file/d/1h2pTWUNZtmJ1WBG25-e9pgIMltfQYBBc/view?usp=sharing',
-      premiere: 'https://drive.google.com/file/d/1P68YZ-YIbXhk4vVysn0aN3Pqe8KnpQbl/view?usp=sharing',
-      aspect: '9/16',
+      src: 'videos/Sv%20holidays%20thailand%20trip.mp4',
+      raw: '',
+      premiere: '',
+      aspect: 'auto',
       credits: [
-        'Story Arc & Sequence Arrangement',
-        'Audio Mastering & Beat Sync',
+        'Rhythm Cuts & Pacing',
+        'Transitions & Sound Design',
         'Edited on Premiere Pro'
       ]
     },
     {
-      src: 'videos/video-edit-3.mp4?v=2',
+      src: 'videos/Pinnacle%20Nepal.mp4',
       raw: '',
-      premiere: 'https://drive.google.com/file/d/1xFyburL-NS5onCt3Dou3XiNr0ybbV_CC/view?usp=sharing',
-      aspect: '1/1',
+      premiere: '',
+      aspect: 'auto',
       credits: [
-        '1:1 Social Frame Composition',
-        'Motion Graphics & Clean Cuts',
+        'Rhythm Cuts & Pacing',
+        'Transitions & Text',
+        'Edited on Premiere Pro'
+      ]
+    },
+    {
+      src: 'videos/Sv%20holidays.mp4',
+      raw: '',
+      premiere: '',
+      aspect: 'auto',
+      credits: [
+        'Story Arc & Sequence Arrangement',
+        'Transitions & Sound Design',
         'Edited on Premiere Pro'
       ]
     },
