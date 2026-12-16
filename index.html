@@ -3914,8 +3914,9 @@ body.dark .brand-slot-file {
   transform: scale(1.08);
 }
 .video-nav-btn {
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
+  font-size: 1.35rem;
   border-radius: 50%;
   border: 1.5px solid rgba(97, 134, 200, 0.4);
   background: #ffffff;
@@ -4148,7 +4149,7 @@ body.dark .brand-slot-file {
             I've worked on social media ads, posters, logos, and print designs. I always try to understand who I'm designing for and what might catch their attention.
           </p>
           <p>
-            I also do video editing in Premiere Pro. I'm always exploring new ideas and looking for ways to improve my editing skills.
+            I also work as a video editor in Premiere Pro, cutting reels, travel edits, and short-form stories with sharp pacing, transitions, and sound.
           </p>
         </div>
       </div>
@@ -4727,7 +4728,7 @@ body.dark .brand-slot-file {
   <section id="video-editing">
     <div class="wrap">
       <h2 class="sec reveal"><span class="editorial-italic">Video</span> Editing</h2>
-      <p class="sec-sub reveal">Everything here is practice. I'm still learning, and I use these projects to work on my cuts, text, transitions, and sound.</p>
+      <p class="sec-sub reveal">Reels, travel edits, and short-form stories cut in Premiere Pro — built around pacing, clean transitions, text, and sound design.</p>
       <div class="video-showcase reveal">
         <div class="video-carousel-wrap">
           <div class="video-player-container">
@@ -4738,12 +4739,7 @@ body.dark .brand-slot-file {
           </div>
           <div class="video-carousel-nav">
             <button class="video-nav-btn" id="video-prev" aria-label="Previous video">‹</button>
-            <div class="video-nav-numbers" id="video-nav-numbers">
-              <button class="video-num-btn active" data-index="0" title="Watch Edit #1 (SV Holidays Thailand Trip)">1</button>
-              <button class="video-num-btn" data-index="1" title="Watch Edit #2 (Pinnacle Nepal)">2</button>
-              <button class="video-num-btn" data-index="2" title="Watch Edit #3 (SV Holidays)">3</button>
-              <button class="video-num-btn" data-index="3" title="Watch Edit #4 (Dream Next)">4</button>
-            </div>
+            <span class="video-counter" id="video-counter" style="font-family: 'DM Sans', sans-serif; font-size: 0.86rem; font-weight: 600; color: #64748b; min-width: 44px; text-align: center;">1 / 4</span>
             <button class="video-nav-btn" id="video-next" aria-label="Next video">›</button>
           </div>
         </div>
@@ -5290,7 +5286,7 @@ document.addEventListener('click', function(e) {
       ]
     },
     {
-      src: 'videos/Pinnacle%20Nepal.mp4',
+      src: 'videos/dhaa.mp4',
       raw: '',
       premiere: '',
       aspect: 'auto',
@@ -5312,7 +5308,7 @@ document.addEventListener('click', function(e) {
       ]
     },
     {
-      src: 'videos/Dream%20Next.mp4',
+      src: 'videos/Dream%20next%20us.mp4',
       raw: '',
       premiere: '',
       aspect: 'auto',
@@ -5327,14 +5323,14 @@ document.addEventListener('click', function(e) {
   var videoEl = document.getElementById('portfolio-video');
   var prevBtn = document.getElementById('video-prev');
   var nextBtn = document.getElementById('video-next');
-  var numContainer = document.getElementById('video-nav-numbers');
+  var counterEl = document.getElementById('video-counter');
   var rawLink = document.getElementById('btn-raw-video');
   var rawLink2 = document.getElementById('btn-raw-video-2');
   var prLink  = document.getElementById('btn-premiere-file');
   var metaBox = document.getElementById('video-meta-box');
   var wrapEl  = document.querySelector('.video-carousel-wrap');
   var playerContainer = document.querySelector('.video-player-container');
-  if (!videoEl || !numContainer) return;
+  if (!videoEl) return;
 
   var currentIndex = 0;
 
@@ -5436,23 +5432,13 @@ document.addEventListener('click', function(e) {
       }
     }
 
-    // Update active highlight on 1, 2, 3, 4 buttons
-    var btns = numContainer.querySelectorAll('.video-num-btn');
-    btns.forEach(function(b, i) {
-      b.classList.toggle('active', i === idx);
-    });
+    if (counterEl) counterEl.textContent = (idx + 1) + ' / ' + videoList.length;
 
     if (prevBtn) prevBtn.disabled = (idx === 0);
     if (nextBtn) nextBtn.disabled = (idx === videoList.length - 1);
   }
 
-  // Bind click handlers to 1, 2, 3 buttons
-  numContainer.querySelectorAll('.video-num-btn').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      var idx = parseInt(this.getAttribute('data-index'), 10);
-      loadVideo(idx);
-    });
-  });
+  
 
   if (prevBtn) {
     prevBtn.addEventListener('click', function() {
