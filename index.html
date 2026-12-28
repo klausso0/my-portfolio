@@ -3691,6 +3691,88 @@ body.dark .brand-slot-file {
   margin-inline: auto;
   transition: max-width 0.35s ease;
 }
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.video-card {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1.5px solid rgba(220, 235, 250, 0.9);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow:
+    0 12px 28px -6px rgba(35, 52, 70, 0.08),
+    0 2px 6px rgba(0, 0, 0, 0.02);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+              box-shadow 0.28s ease,
+              border-color 0.28s ease;
+}
+
+.video-card:hover {
+  transform: translateY(-4px);
+  border-color: #6186C8;
+  box-shadow:
+    0 20px 40px -8px rgba(97, 134, 200, 0.22),
+    0 4px 10px rgba(0, 0, 0, 0.03);
+}
+
+.video-card-player {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  background: #0b1120;
+  overflow: hidden;
+}
+
+.video-card-player video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+body.dark .video-card {
+  background: rgba(20, 24, 38, 0.95);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 990px) {
+  .video-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .video-grid {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch !important;
+    gap: 16px !important;
+    padding: 8px 16px 20px !important;
+    margin: 10px -16px 0 !important;
+    scrollbar-width: none !important;
+  }
+  .video-grid::-webkit-scrollbar {
+    display: none !important;
+  }
+  .video-card {
+    flex: 0 0 76vw !important;
+    max-width: 300px !important;
+    min-width: 240px !important;
+    scroll-snap-align: center !important;
+    margin: 0 !important;
+  }
+}
+
 .video-player-container {
   position: relative;
   width: 100%;
@@ -4729,41 +4811,70 @@ body.dark .brand-slot-file {
     <div class="wrap">
       <h2 class="sec reveal"><span class="editorial-italic">Video</span> Editing</h2>
       <p class="sec-sub reveal">I edit reels in Premiere Pro so the visuals follow what's being said. Words highlight as they're spoken and the text animates in.</p>
-      <div class="video-showcase reveal">
-        <div class="video-carousel-wrap">
-          <div class="video-player-container">
-            <video id="portfolio-video" controls playsinline preload="metadata">
+      <div class="mobile-swipe-indicator" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        <span>Swipe to explore</span>
+      </div>
+
+      <div class="video-grid reveal" id="video-grid">
+        <!-- Video 1 -->
+        <div class="video-card">
+          <div class="video-card-player">
+            <video controls playsinline preload="metadata">
+              <source src="videos/Aoi%20Travels.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+        </div>
+
+        <!-- Video 2 -->
+        <div class="video-card">
+          <div class="video-card-player">
+            <video controls playsinline preload="metadata">
+              <source src="videos/Dream%20Next%20Christmas.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+        </div>
+
+        <!-- Video 3 -->
+        <div class="video-card">
+          <div class="video-card-player">
+            <video controls playsinline preload="metadata">
+              <source src="videos/Global%20hospitalty%20christmas%20offer.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+        </div>
+
+        <!-- Video 4 -->
+        <div class="video-card">
+          <div class="video-card-player">
+            <video controls playsinline preload="metadata">
+              <source src="videos/Dream%20next%20us.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+        </div>
+
+        <!-- Video 5 -->
+        <div class="video-card">
+          <div class="video-card-player">
+            <video controls playsinline preload="metadata">
               <source src="videos/Sv%20holidays%20thailand%20trip.mp4" type="video/mp4">
               Your browser does not support the video tag.
             </video>
           </div>
-          <div class="video-carousel-nav">
-            <button class="video-nav-btn" id="video-prev" aria-label="Previous video">‹</button>
-            <span class="video-counter" id="video-counter" style="font-family: 'DM Sans', sans-serif; font-size: 0.86rem; font-weight: 600; color: #64748b; min-width: 44px; text-align: center;">1 / 4</span>
-            <button class="video-nav-btn" id="video-next" aria-label="Next video">›</button>
-          </div>
         </div>
-        <div class="video-actions-sidebar">
-          <div id="video-meta-box" class="video-meta-card">
-            <span class="video-meta-heading">Creation Details</span>
-            <div class="video-meta-badges">
-              <div class="video-meta-pill"><span class="dot"></span><span>Pacing & Dynamic Rhythm Cuts</span></div>
-              <div class="video-meta-pill"><span class="dot"></span><span>Sound Design & Transitions</span></div>
-              <div class="video-meta-pill"><span class="dot"></span><span>Edited on Premiere Pro</span></div>
-            </div>
+
+        <!-- Video 6 -->
+        <div class="video-card">
+          <div class="video-card-player">
+            <video controls playsinline preload="metadata">
+              <source src="videos/Sv%20holidays.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
           </div>
-          <a id="btn-raw-video" class="video-btn secondary" href="#" target="_blank" rel="noopener" style="display: none;">
-            <span class="video-btn-title">See Raw Video (Part 1)</span>
-            <span class="video-btn-arrow">→</span>
-          </a>
-          <a id="btn-raw-video-2" class="video-btn secondary" href="#" target="_blank" rel="noopener" style="display: none;">
-            <span class="video-btn-title">See Raw Video (Part 2)</span>
-            <span class="video-btn-arrow">→</span>
-          </a>
-          <a id="btn-premiere-file" class="video-btn primary" href="https://drive.google.com/file/d/1P68YZ-YIbXhk4vVysn0aN3Pqe8KnpQbl/view?usp=sharing" target="_blank" rel="noopener">
-            <span class="video-btn-title">See Premiere File</span>
-            <span class="video-btn-arrow">→</span>
-          </a>
         </div>
       </div>
     </div>
@@ -5269,209 +5380,18 @@ document.addEventListener('click', function(e) {
   });
 })();
 
-// ====== VIDEO CAROUSEL ======
-// To add more videos: update or push objects into the videoList array below.
-// Each object: { src: 'videos/filename.mp4', raw: 'google-drive-url', premiere: 'google-drive-url', aspect: '9/16'|'1/1' }
-(function(){
-  var videoList = [
-    {
-      src: 'videos/Sv%20holidays%20thailand%20trip.mp4',
-      raw: '',
-      premiere: '',
-      aspect: 'auto',
-      credits: [
-        'Rhythm Cuts & Pacing',
-        'Transitions & Sound Design',
-        'Edited on Premiere Pro'
-      ]
-    },
-    {
-      src: 'videos/Global%20hospitalty%20christmas%20offer.mp4',
-      raw: '',
-      premiere: '',
-      aspect: 'auto',
-      credits: [
-        'Rhythm Cuts & Pacing',
-        'Transitions & Text',
-        'Edited on Premiere Pro'
-      ]
-    },
-    {
-      src: 'videos/Sv%20holidays.mp4',
-      raw: '',
-      premiere: '',
-      aspect: 'auto',
-      credits: [
-        'Story Arc & Sequence Arrangement',
-        'Transitions & Sound Design',
-        'Edited on Premiere Pro'
-      ]
-    },
-    {
-      src: 'videos/Dream%20next%20us.mp4',
-      raw: '',
-      premiere: '',
-      aspect: 'auto',
-      credits: [
-        'Rhythm Cuts & Pacing',
-        'Transitions & Text',
-        'Edited on Premiere Pro'
-      ]
-    }
-  ];
-
-  var videoEl = document.getElementById('portfolio-video');
-  var prevBtn = document.getElementById('video-prev');
-  var nextBtn = document.getElementById('video-next');
-  var counterEl = document.getElementById('video-counter');
-  var rawLink = document.getElementById('btn-raw-video');
-  var rawLink2 = document.getElementById('btn-raw-video-2');
-  var prLink  = document.getElementById('btn-premiere-file');
-  var metaBox = document.getElementById('video-meta-box');
-  var wrapEl  = document.querySelector('.video-carousel-wrap');
-  var playerContainer = document.querySelector('.video-player-container');
-  if (!videoEl) return;
-
-  var currentIndex = 0;
-
-  videoEl.addEventListener('loadedmetadata', function() {
-    var item = videoList[currentIndex];
-    if (!item || item.aspect !== 'auto' || !videoEl.videoWidth || !videoEl.videoHeight) return;
-    var r = videoEl.videoWidth / videoEl.videoHeight;
-    var sq = (r >= 0.85 && r <= 1.2);
-    var ls = (r > 1.2);
-    if (wrapEl) {
-      wrapEl.classList.toggle('is-square', sq);
-      wrapEl.classList.toggle('is-landscape', ls);
-    }
-    if (playerContainer) {
-      playerContainer.classList.toggle('is-square', sq);
-      playerContainer.classList.toggle('is-landscape', ls);
-    }
+// ====== VIDEO GRID: PAUSE OTHER VIDEOS WHEN ONE PLAYS ======
+(function() {
+  var grid = document.getElementById('video-grid');
+  if (!grid) return;
+  var players = Array.from(grid.querySelectorAll('video'));
+  players.forEach(function(v) {
+    v.addEventListener('play', function() {
+      players.forEach(function(other) {
+        if (other !== v && !other.paused) other.pause();
+      });
+    });
   });
-
-  function loadVideo(idx) {
-    if (idx < 0 || idx >= videoList.length) return;
-    currentIndex = idx;
-    videoEl.pause();
-    var source = videoEl.querySelector('source');
-    if (source) source.src = videoList[idx].src;
-    videoEl.load();
-
-    // Toggle 1080x1080 1:1 square display mode
-    var asp = videoList[idx].aspect;
-    var isSquare = (asp === '1/1');
-    var isLandscape = (asp === '16/9');
-    if (wrapEl) {
-      wrapEl.classList.toggle('is-square', isSquare);
-      wrapEl.classList.toggle('is-landscape', isLandscape);
-    }
-    if (playerContainer) {
-      playerContainer.classList.toggle('is-square', isSquare);
-      playerContainer.classList.toggle('is-landscape', isLandscape);
-    }
-
-    // Dynamic Creation Details box
-    if (metaBox) {
-      if (videoList[idx].credits && videoList[idx].credits.length > 0) {
-        metaBox.style.display = 'flex';
-        var listEl = metaBox.querySelector('.video-meta-badges');
-        if (listEl) {
-          listEl.innerHTML = videoList[idx].credits.map(function(c) {
-            return '<div class="video-meta-pill"><span class="dot"></span><span>' + c + '</span></div>';
-          }).join('');
-        }
-      } else {
-        metaBox.style.display = 'none';
-      }
-    }
-
-    // Dynamically show/hide raw video buttons (supports single string or array of URLs)
-    var rawData = videoList[idx].raw;
-    if (rawLink) {
-      if (Array.isArray(rawData) && rawData.length > 0) {
-        rawLink.href = rawData[0];
-        var t1 = rawLink.querySelector('.video-btn-title');
-        if (t1) t1.textContent = 'See Raw Video (Part 1)';
-        rawLink.style.display = 'flex';
-        rawLink.classList.remove('primary');
-        rawLink.classList.add('secondary');
-
-        if (rawLink2 && rawData.length > 1) {
-          rawLink2.href = rawData[1];
-          var t2 = rawLink2.querySelector('.video-btn-title');
-          if (t2) t2.textContent = 'See Raw Video (Part 2)';
-          rawLink2.style.display = 'flex';
-          rawLink2.classList.remove('primary');
-          rawLink2.classList.add('secondary');
-        } else if (rawLink2) {
-          rawLink2.style.display = 'none';
-        }
-      } else if (typeof rawData === 'string' && rawData) {
-        rawLink.href = rawData;
-        var t = rawLink.querySelector('.video-btn-title');
-        if (t) t.textContent = 'See Raw Video';
-        rawLink.style.display = 'flex';
-        rawLink.classList.remove('primary');
-        rawLink.classList.add('secondary');
-        if (rawLink2) rawLink2.style.display = 'none';
-      } else {
-        rawLink.style.display = 'none';
-        if (rawLink2) rawLink2.style.display = 'none';
-      }
-    }
-
-    if (prLink) {
-      if (videoList[idx].premiere) {
-        prLink.style.display = 'flex';
-        prLink.href = videoList[idx].premiere;
-        prLink.classList.remove('secondary');
-        prLink.classList.add('primary');
-      } else {
-        prLink.style.display = 'none';
-      }
-    }
-
-    if (counterEl) counterEl.textContent = (idx + 1) + ' / ' + videoList.length;
-
-    if (prevBtn) prevBtn.disabled = (idx === 0);
-    if (nextBtn) nextBtn.disabled = (idx === videoList.length - 1);
-  }
-
-  
-
-  if (prevBtn) {
-    prevBtn.addEventListener('click', function() {
-      if (currentIndex > 0) loadVideo(currentIndex - 1);
-    });
-  }
-  if (nextBtn) {
-    nextBtn.addEventListener('click', function() {
-      if (currentIndex < videoList.length - 1) loadVideo(currentIndex + 1);
-    });
-  }
-
-  // Initial state: video 1 active
-  loadVideo(0);
-
-  // Background preload inactive videos into browser cache once page is idle
-  if ('requestIdleCallback' in window) {
-    window.requestIdleCallback(function() {
-      for (var i = 1; i < videoList.length; i++) {
-        var bgVideo = document.createElement('video');
-        bgVideo.preload = 'auto';
-        bgVideo.src = videoList[i].src;
-      }
-    });
-  } else {
-    setTimeout(function() {
-      for (var i = 1; i < videoList.length; i++) {
-        var bgVideo = document.createElement('video');
-        bgVideo.preload = 'auto';
-        bgVideo.src = videoList[i].src;
-      }
-    }, 2000);
-  }
 })();
 
 // Progressive disclosure for Graphic Works (4 -> 8 -> 12 -> 13)
